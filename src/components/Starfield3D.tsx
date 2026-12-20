@@ -6,6 +6,7 @@ import * as THREE from "three";
 
 const STAR_VERTEX = `
   uniform float uTime;
+  uniform float uScrollDepth;
   uniform vec2 uMouse;
   attribute float aSize;
   attribute float aPhase;
@@ -14,7 +15,8 @@ const STAR_VERTEX = `
 
   void main() {
     vec3 pos = position;
-    pos.z = mod(pos.z + uTime * 0.42 + 6.0, 12.0) - 6.0;
+    // Scroll down = zoom out / drift deeper; scroll up = zoom in / approach
+    pos.z = mod(pos.z + uTime * 0.42 - uScrollDepth * 3.5 + 6.0, 12.0) - 6.0;
     pos.x += uMouse.x * 0.35;
     pos.y += uMouse.y * 0.25;
 
@@ -34,7 +36,6 @@ const STAR_FRAGMENT = `
   varying float vAlpha;
 
   void main() {
-    // Crisp square pixel particles like the reference starfield
     vec3 color = mix(uColorA, uColorB, vMix);
     gl_FragColor = vec4(color, vAlpha);
   }
@@ -56,6 +57,13 @@ function GeodesicStarScene({
   const innerRef = useRef<THREE.Mesh>(null);
   const { pointer } = useThree();
   const smoothMouse = useRef(new THREE.Vector2(0, 0));
+
+  // Scroll-linked zoom & gravity-roll momentum state
+  const scrollDepthRef = useRef(0);
+  const smoothDepthRef = useRef(0);
+  const lastScrollYRef = useRef(0);
+  const rollVelocityRef = useRef(0);
+  const wheelOffsetRef = useRef(0);
 
   const starCount = 520;
 
@@ -87,6 +95,7 @@ function GeodesicStarScene({
 
     const uni = {
       uTime: { value: 0 },
+      uScrollDepth: { value: 0 },
       uMouse: { value: new THREE.Vector2(0, 0) },
       uColorA: { value: new THREE.Color("#2563EB") },
       uColorB: { value: new THREE.Color("#E11D48") },
@@ -102,18 +111,89 @@ function GeodesicStarScene({
     }
   }, [primaryColor, secondaryColor]);
 
+  useEffect(() => {
+    lastScrollYRef.current = window.scrollY;
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      const delta = y - lastScrollYRef.current;
+      lastScrollYRef.current = y;
+
+      const maxScroll = Math.max(
+        document.documentElement.scrollHeight - window.innerHeight,
+        window.innerHeight * 0.85,
+        1
+      );
+      scrollDepthRef.current = Math.min(1.25, Math.max(0, y / maxScroll));
+      rollVelocityRef.current = THREE.MathUtils.clamp(
+        rollVelocityRef.current + delta * 0.045,
+        -12,
+        12
+      );
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      // Adds responsive gravity roll & zoom impulse even on shorter pages
+      rollVelocityRef.current = THREE.MathUtils.clamp(
+        rollVelocityRef.current + e.deltaY * 0.025,
+        -12,
+        12
+      );
+      wheelOffsetRef.current = THREE.MathUtils.clamp(
+        wheelOffsetRef.current + e.deltaY * 0.0018,
+        -0.35,
+        0.55
+      );
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("wheel", onWheel, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("wheel", onWheel);
+    };
+  }, []);
+
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
     smoothMouse.current.lerp(pointer, 0.06);
 
+    // Smoothly interpolate zoom depth and decay gravity-roll momentum
+    smoothDepthRef.current = THREE.MathUtils.lerp(
+      smoothDepthRef.current,
+      scrollDepthRef.current,
+      0.08
+    );
+    wheelOffsetRef.current *= 0.94;
+    rollVelocityRef.current *= 0.91;
+
+    const vel = rollVelocityRef.current;
+    const targetCamZ = 4.35 + smoothDepthRef.current * 3.15 + wheelOffsetRef.current;
+    state.camera.position.z = THREE.MathUtils.lerp(
+      state.camera.position.z,
+      targetCamZ,
+      0.08
+    );
+
     if (materialRef.current) {
       materialRef.current.uniforms.uTime.value = state.clock.elapsedTime;
+      materialRef.current.uniforms.uScrollDepth.value = smoothDepthRef.current;
       materialRef.current.uniforms.uMouse.value.copy(smoothMouse.current);
     }
 
     if (sphereRef.current) {
-      sphereRef.current.rotation.y += dt * 0.18;
-      sphereRef.current.rotation.x += dt * 0.08;
+      // Gravity roll: scrolling down tumbles forward, scrolling up rolls back
+      sphereRef.current.rotation.x += dt * 0.08 + vel * 0.0042;
+      sphereRef.current.rotation.y += dt * 0.16 + Math.abs(vel) * 0.0022;
+      sphereRef.current.rotation.z += vel * 0.0018;
+
+      // Subtle scale & vertical parallax while zooming out/in
+      const targetScale = Math.max(0.68, 1.04 - smoothDepthRef.current * 0.24);
+      sphereRef.current.scale.setScalar(
+        THREE.MathUtils.lerp(sphereRef.current.scale.x, targetScale, 0.08)
+      );
+
       sphereRef.current.position.x = THREE.MathUtils.lerp(
         sphereRef.current.position.x,
         0.15 + smoothMouse.current.x * 0.35,
@@ -121,15 +201,17 @@ function GeodesicStarScene({
       );
       sphereRef.current.position.y = THREE.MathUtils.lerp(
         sphereRef.current.position.y,
-        0.05 + smoothMouse.current.y * 0.28,
+        0.05 + smoothMouse.current.y * 0.28 - smoothDepthRef.current * 0.35,
         0.05
       );
     }
 
     if (innerRef.current && sphereRef.current) {
+      innerRef.current.rotation.x -= dt * 0.06 + vel * 0.0052;
       innerRef.current.rotation.y -= dt * 0.14;
-      innerRef.current.rotation.z += dt * 0.1;
+      innerRef.current.rotation.z += dt * 0.1 - vel * 0.002;
       innerRef.current.position.copy(sphereRef.current.position);
+      innerRef.current.scale.copy(sphereRef.current.scale);
     }
   });
 
@@ -147,7 +229,7 @@ function GeodesicStarScene({
         />
       </points>
 
-      {/* Prominent Center-Stage 3D Wireframe Geodesic Sphere (matches reference) */}
+      {/* Center-Stage 3D Wireframe Geodesic Sphere (scroll zoom + gravity roll) */}
       <mesh ref={sphereRef} position={[0.15, 0.05, -0.8]}>
         <icosahedronGeometry args={[1.65, 1]} />
         <meshBasicMaterial
@@ -184,7 +266,7 @@ export default function Starfield3D({
     >
       <Canvas
         dpr={[1, 1.5]}
-        camera={{ position: [0, 0, 5.0], fov: 52 }}
+        camera={{ position: [0, 0, 4.35], fov: 52 }}
         gl={{
           antialias: true,
           alpha: true,
