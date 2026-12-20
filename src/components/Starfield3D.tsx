@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -14,44 +14,50 @@ const STAR_VERTEX = `
 
   void main() {
     vec3 pos = position;
-    pos.z = mod(pos.z + uTime * 0.35 + 6.0, 12.0) - 6.0;
+    pos.z = mod(pos.z + uTime * 0.42 + 6.0, 12.0) - 6.0;
     pos.x += uMouse.x * 0.35;
     pos.y += uMouse.y * 0.25;
 
     vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
     gl_Position = projectionMatrix * mvPosition;
-    gl_PointSize = aSize * (160.0 / max(-mvPosition.z, 1.2));
+    gl_PointSize = aSize * (135.0 / max(-mvPosition.z, 1.2));
 
-    vMix = 0.5 + 0.5 * sin(aPhase + uTime * 0.45);
-    vAlpha = smoothstep(-6.0, -1.0, pos.z) * 0.72;
+    vMix = 0.5 + 0.5 * sin(aPhase + uTime * 0.5);
+    vAlpha = smoothstep(-6.0, -0.5, pos.z) * 0.85;
   }
 `;
 
 const STAR_FRAGMENT = `
+  uniform vec3 uColorA;
+  uniform vec3 uColorB;
   varying float vMix;
   varying float vAlpha;
 
   void main() {
-    float d = length(gl_PointCoord - vec2(0.5));
-    if (d > 0.5) discard;
-
-    float radial = smoothstep(0.5, 0.05, d);
-    vec3 indigo = vec3(0.388, 0.400, 0.945); // #6366F1
-    vec3 cyan   = vec3(0.133, 0.827, 0.933); // #22D3EE
-    vec3 color  = mix(indigo, cyan, vMix);
-
-    gl_FragColor = vec4(color, radial * vAlpha);
+    // Crisp square pixel particles like the reference starfield
+    vec3 color = mix(uColorA, uColorB, vMix);
+    gl_FragColor = vec4(color, vAlpha);
   }
 `;
 
-function StarfieldScene() {
+interface SceneProps {
+  primaryColor: string;
+  secondaryColor: string;
+  isLight: boolean;
+}
+
+function GeodesicStarScene({
+  primaryColor,
+  secondaryColor,
+  isLight,
+}: SceneProps) {
   const materialRef = useRef<THREE.ShaderMaterial>(null);
-  const torusRef = useRef<THREE.Mesh>(null);
-  const geoRef = useRef<THREE.Mesh>(null);
+  const sphereRef = useRef<THREE.Mesh>(null);
+  const innerRef = useRef<THREE.Mesh>(null);
   const { pointer } = useThree();
   const smoothMouse = useRef(new THREE.Vector2(0, 0));
 
-  const starCount = 720;
+  const starCount = 520;
 
   const { geometry, uniforms } = useMemo(() => {
     const positions = new Float32Array(starCount * 3);
@@ -66,11 +72,11 @@ function StarfieldScene() {
       const s3 = Math.sin(i * 45.164 + 2.9) * 43758.5453;
       const r3 = s3 - Math.floor(s3);
 
-      positions[i * 3] = (r1 - 0.5) * 14;
-      positions[i * 3 + 1] = (r2 - 0.5) * 9;
+      positions[i * 3] = (r1 - 0.5) * 14.5;
+      positions[i * 3 + 1] = (r2 - 0.5) * 9.5;
       positions[i * 3 + 2] = (r3 - 0.5) * 12;
 
-      sizes[i] = 0.7 + (i % 4) * 0.28;
+      sizes[i] = 0.65 + (i % 4) * 0.28;
       phases[i] = (i % 48) * 0.14;
     }
 
@@ -82,10 +88,19 @@ function StarfieldScene() {
     const uni = {
       uTime: { value: 0 },
       uMouse: { value: new THREE.Vector2(0, 0) },
+      uColorA: { value: new THREE.Color("#2563EB") },
+      uColorB: { value: new THREE.Color("#E11D48") },
     };
 
     return { geometry: geo, uniforms: uni };
   }, []);
+
+  useEffect(() => {
+    if (materialRef.current) {
+      materialRef.current.uniforms.uColorA.value.set(primaryColor);
+      materialRef.current.uniforms.uColorB.value.set(secondaryColor);
+    }
+  }, [primaryColor, secondaryColor]);
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
@@ -96,29 +111,25 @@ function StarfieldScene() {
       materialRef.current.uniforms.uMouse.value.copy(smoothMouse.current);
     }
 
-    if (torusRef.current) {
-      torusRef.current.rotation.x += dt * 0.11;
-      torusRef.current.rotation.y += dt * 0.16;
-      torusRef.current.position.x = THREE.MathUtils.lerp(
-        torusRef.current.position.x,
-        2.1 + smoothMouse.current.x * 0.35,
+    if (sphereRef.current) {
+      sphereRef.current.rotation.y += dt * 0.18;
+      sphereRef.current.rotation.x += dt * 0.08;
+      sphereRef.current.position.x = THREE.MathUtils.lerp(
+        sphereRef.current.position.x,
+        0.15 + smoothMouse.current.x * 0.35,
         0.05
       );
-      torusRef.current.position.y = THREE.MathUtils.lerp(
-        torusRef.current.position.y,
-        0.25 + smoothMouse.current.y * 0.28,
+      sphereRef.current.position.y = THREE.MathUtils.lerp(
+        sphereRef.current.position.y,
+        0.05 + smoothMouse.current.y * 0.28,
         0.05
       );
     }
 
-    if (geoRef.current) {
-      geoRef.current.rotation.y -= dt * 0.12;
-      geoRef.current.rotation.z += dt * 0.08;
-      geoRef.current.position.x = THREE.MathUtils.lerp(
-        geoRef.current.position.x,
-        -2.4 - smoothMouse.current.x * 0.25,
-        0.05
-      );
+    if (innerRef.current && sphereRef.current) {
+      innerRef.current.rotation.y -= dt * 0.14;
+      innerRef.current.rotation.z += dt * 0.1;
+      innerRef.current.position.copy(sphereRef.current.position);
     }
   });
 
@@ -132,36 +143,40 @@ function StarfieldScene() {
           uniforms={uniforms}
           transparent
           depthWrite={false}
-          blending={THREE.AdditiveBlending}
+          blending={isLight ? THREE.NormalBlending : THREE.AdditiveBlending}
         />
       </points>
 
-      {/* Subtle rotating wireframe torus-knot */}
-      <mesh ref={torusRef} position={[2.1, 0.25, -2.2]}>
-        <torusKnotGeometry args={[1.05, 0.28, 72, 12]} />
+      {/* Prominent Center-Stage 3D Wireframe Geodesic Sphere (matches reference) */}
+      <mesh ref={sphereRef} position={[0.15, 0.05, -0.8]}>
+        <icosahedronGeometry args={[1.65, 1]} />
         <meshBasicMaterial
-          color="#6366F1"
+          color={primaryColor}
           wireframe
           transparent
-          opacity={0.14}
+          opacity={isLight ? 0.32 : 0.44}
         />
       </mesh>
 
-      {/* Subtle counter-rotating geodesic icosahedron */}
-      <mesh ref={geoRef} position={[-2.4, -0.5, -2.8]}>
-        <icosahedronGeometry args={[1.15, 1]} />
+      {/* Inner Counter-Rotating Wireframe Core */}
+      <mesh ref={innerRef} position={[0.15, 0.05, -0.8]}>
+        <icosahedronGeometry args={[1.08, 0]} />
         <meshBasicMaterial
-          color="#22D3EE"
+          color={secondaryColor}
           wireframe
           transparent
-          opacity={0.11}
+          opacity={isLight ? 0.24 : 0.28}
         />
       </mesh>
     </>
   );
 }
 
-export default function Starfield3D() {
+export default function Starfield3D({
+  primaryColor,
+  secondaryColor,
+  isLight,
+}: SceneProps) {
   return (
     <div
       aria-hidden="true"
@@ -169,7 +184,7 @@ export default function Starfield3D() {
     >
       <Canvas
         dpr={[1, 1.5]}
-        camera={{ position: [0, 0, 4.8], fov: 55 }}
+        camera={{ position: [0, 0, 5.0], fov: 52 }}
         gl={{
           antialias: true,
           alpha: true,
@@ -177,7 +192,11 @@ export default function Starfield3D() {
         }}
         style={{ pointerEvents: "none" }}
       >
-        <StarfieldScene />
+        <GeodesicStarScene
+          primaryColor={primaryColor}
+          secondaryColor={secondaryColor}
+          isLight={isLight}
+        />
       </Canvas>
     </div>
   );

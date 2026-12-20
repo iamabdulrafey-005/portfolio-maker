@@ -11,59 +11,97 @@ export default function EducationPage() {
   return (
     <main className="mx-auto max-w-7xl px-4 pt-28 pb-20 sm:px-6">
       <header className="mb-10">
-        <p className="font-mono text-xs uppercase tracking-[0.22em] text-cyan-300">
+        <p
+          style={{ color: "var(--accent-1)" }}
+          className="font-mono text-xs font-semibold uppercase tracking-[0.22em]"
+        >
           05 / EDUCATION &amp; CERTIFICATIONS
         </p>
-        <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-5xl">
+        <h1
+          style={{ color: "var(--text-main)" }}
+          className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-5xl"
+        >
           Academic Degrees &amp; Google Credentials
         </h1>
       </header>
 
-      {/* Degrees */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {EDUCATIONS.map((edu) => (
           <SpotlightCard key={edu.id} enableTilt={!professorMode}>
             <div className="flex h-full flex-col justify-between p-6">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3 py-0.5 font-mono text-[10px] text-indigo-200">
+                  <span
+                    style={{
+                      backgroundColor: "var(--wash-1)",
+                      borderColor: "var(--card-border)",
+                      color: "var(--accent-1)",
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 font-mono text-[10px] font-semibold"
+                  >
                     <GraduationCap className="h-3.5 w-3.5" />
                     Degree Track
                   </span>
-                  <span className="font-mono text-xs text-cyan-300">
+                  <span
+                    style={{ color: "var(--accent-2)" }}
+                    className="font-mono text-xs font-semibold"
+                  >
                     {edu.period}
                   </span>
                 </div>
 
-                <h2 className="mt-4 font-display text-xl font-bold text-[#F8FAFC]">
+                <h2
+                  style={{ color: "var(--text-main)" }}
+                  className="mt-4 font-display text-xl font-bold"
+                >
                   {edu.degree}
                 </h2>
-                <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-[#CBD5E1]">
-                  <span>{edu.institution}</span>
-                  <span className="text-[#475569]">•</span>
-                  <span className="inline-flex items-center gap-1 text-xs text-[#94A3B8]">
-                    <MapPin className="h-3 w-3 text-cyan-300" />
+                <p
+                  style={{ color: "var(--text-muted)" }}
+                  className="mt-1 flex flex-wrap items-center gap-2 text-sm"
+                >
+                  <span className="font-medium">{edu.institution}</span>
+                  <span>•</span>
+                  <span className="inline-flex items-center gap-1 text-xs">
+                    <MapPin
+                      className="h-3 w-3"
+                      style={{ color: "var(--accent-1)" }}
+                    />
                     {edu.location}
                   </span>
                 </p>
 
-                <p className="mt-2 font-mono text-xs text-emerald-300">
+                <p className="mt-2 font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-300">
                   {edu.status}
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-[#94A3B8]">
+                <p
+                  style={{ color: "var(--text-muted)" }}
+                  className="mt-3 text-sm leading-relaxed"
+                >
                   {edu.notes}
                 </p>
               </div>
 
-              <div className="mt-5 border-t border-white/[0.08] pt-4">
-                <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-[#64748B]">
+              <div
+                style={{ borderColor: "var(--card-border)" }}
+                className="mt-5 border-t pt-4"
+              >
+                <p
+                  style={{ color: "var(--text-subtle)" }}
+                  className="mb-2 font-mono text-[10px] uppercase tracking-wider"
+                >
                   Core Coursework
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {edu.coursework.map((course) => (
                     <span
                       key={course}
-                      className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-[#CBD5E1]"
+                      style={{
+                        backgroundColor: "var(--pill-bg)",
+                        borderColor: "var(--card-border)",
+                        color: "var(--text-main)",
+                      }}
+                      className="rounded-md border px-2.5 py-1 font-mono text-[11px]"
                     >
                       {course}
                     </span>
@@ -75,18 +113,23 @@ export default function EducationPage() {
         ))}
       </section>
 
-      {/* Verified Google Certifications */}
       <section className="mt-14">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-2">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-300">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-300">
               Verified Google Certifications (Coursera)
             </p>
-            <h2 className="mt-1 font-display text-2xl font-bold text-[#F8FAFC] sm:text-3xl">
+            <h2
+              style={{ color: "var(--text-main)" }}
+              className="mt-1 font-display text-2xl font-bold sm:text-3xl"
+            >
               Publicly Verifiable Credentials
             </h2>
           </div>
-          <span className="font-mono text-xs text-[#94A3B8]">
+          <span
+            style={{ color: "var(--text-subtle)" }}
+            className="font-mono text-xs"
+          >
             Issued October 2026
           </span>
         </div>
@@ -96,44 +139,70 @@ export default function EducationPage() {
             <SpotlightCard
               key={cert.id}
               enableTilt={!professorMode}
-              spotlightColor="rgba(16, 185, 129, 0.24)"
               className="h-full"
             >
               <div className="flex h-full flex-col justify-between p-6">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] text-emerald-300">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-600 dark:text-emerald-300">
                       <CheckCircle2 className="h-3 w-3" />
                       {cert.issuer} • {cert.platform}
                     </span>
-                    <span className="font-mono text-[11px] text-[#94A3B8]">
+                    <span
+                      style={{ color: "var(--text-subtle)" }}
+                      className="font-mono text-[11px]"
+                    >
                       {cert.issued}
                     </span>
                   </div>
 
                   <div className="mt-4 flex items-start gap-3">
-                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-indigo-400/30 bg-indigo-500/15 text-indigo-300">
+                    <span
+                      style={{
+                        backgroundColor: "var(--wash-1)",
+                        borderColor: "var(--card-border)",
+                        color: "var(--accent-1)",
+                      }}
+                      className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border"
+                    >
                       <Award className="h-4 w-4" />
                     </span>
-                    <h3 className="font-display text-lg font-bold leading-snug text-[#F8FAFC]">
+                    <h3
+                      style={{ color: "var(--text-main)" }}
+                      className="font-display text-lg font-bold leading-snug"
+                    >
                       {cert.title}
                     </h3>
                   </div>
 
-                  <p className="mt-3 text-xs leading-relaxed text-[#94A3B8]">
+                  <p
+                    style={{ color: "var(--text-muted)" }}
+                    className="mt-3 text-xs leading-relaxed"
+                  >
                     {cert.focus}
                   </p>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-white/[0.08] pt-4">
-                  <span className="font-mono text-[11px] text-[#64748B]">
+                <div
+                  style={{ borderColor: "var(--card-border)" }}
+                  className="mt-5 flex items-center justify-between border-t pt-4"
+                >
+                  <span
+                    style={{ color: "var(--text-subtle)" }}
+                    className="font-mono text-[11px]"
+                  >
                     ID: {cert.verifyId}
                   </span>
                   <a
                     href={cert.verifyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-400/35 bg-cyan-500/10 px-3 py-1.5 font-mono text-[11px] font-medium text-cyan-200 transition hover:bg-cyan-500/20"
+                    style={{
+                      backgroundColor: "var(--wash-1)",
+                      borderColor: "var(--accent-1)",
+                      color: "var(--accent-1)",
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-[11px] font-semibold transition hover:opacity-85"
                   >
                     <span>Verify</span>
                     <ExternalLink className="h-3 w-3" />

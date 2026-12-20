@@ -35,16 +35,18 @@ export function TypewriterRole({ roles }: { roles: readonly string[] }) {
     return () => window.clearTimeout(timer);
   }, [charIdx, deleting, roleIdx, roles, prefersReduced]);
 
-  const text = prefersReduced
-    ? roles[0]
-    : roles[roleIdx].slice(0, charIdx);
+  const text = prefersReduced ? roles[0] : roles[roleIdx].slice(0, charIdx);
 
   return (
-    <span className="inline-flex items-center font-mono text-sm text-cyan-300 sm:text-base">
+    <span
+      style={{ color: "var(--accent-1)" }}
+      className="inline-flex items-center font-mono text-sm font-semibold sm:text-base"
+    >
       <span>{text}</span>
       <span
         aria-hidden="true"
-        className="ml-1 inline-block h-4 w-[2px] animate-pulse bg-cyan-300"
+        style={{ backgroundColor: "var(--accent-1)" }}
+        className="ml-1 inline-block h-4 w-[2px] animate-pulse"
       />
     </span>
   );

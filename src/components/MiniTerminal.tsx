@@ -114,7 +114,7 @@ export function MiniTerminal({ professorMode }: { professorMode: boolean }) {
       spotlightColor="rgba(34, 211, 238, 0.2)"
       className="h-full"
     >
-      <div className="flex h-full flex-col justify-between p-5 sm:p-6">
+      <div className="flex h-full flex-col justify-between rounded-[15px] bg-[#0B1020] p-5 text-[#F8FAFC] sm:p-6">
         <div>
           {/* Terminal Window Header */}
           <div className="flex items-center justify-between border-b border-white/[0.08] pb-3.5">

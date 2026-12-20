@@ -43,10 +43,16 @@ export default function ProjectsPage() {
     <main className="mx-auto max-w-7xl px-4 pt-28 pb-20 sm:px-6">
       <div className="mb-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-cyan-300">
+          <p
+            style={{ color: "var(--accent-1)" }}
+            className="font-mono text-xs font-semibold uppercase tracking-[0.22em]"
+          >
             02 / PROJECTS
           </p>
-          <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-5xl">
+          <h1
+            style={{ color: "var(--text-main)" }}
+            className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-5xl"
+          >
             Engineering &amp; Core CS Systems
           </h1>
         </div>
@@ -54,7 +60,11 @@ export default function ProjectsPage() {
         <div
           role="tablist"
           aria-label="Filter projects by category"
-          className="inline-flex flex-wrap items-center gap-1 rounded-2xl border border-white/[0.08] bg-[rgba(13,16,24,0.8)] p-1.5 backdrop-blur-md"
+          style={{
+            backgroundColor: "var(--card-inner)",
+            borderColor: "var(--card-border)",
+          }}
+          className="inline-flex flex-wrap items-center gap-1 rounded-2xl border p-1.5 shadow-sm backdrop-blur-md"
         >
           {CATEGORIES.map((category) => {
             const active = activeCategory === category;
@@ -65,15 +75,20 @@ export default function ProjectsPage() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveCategory(category)}
-                className={`relative rounded-xl px-3.5 py-1.5 text-xs font-medium transition-colors ${
-                  active ? "text-white" : "text-[#94A3B8] hover:text-white"
-                }`}
+                style={{
+                  color: active ? "#FFFFFF" : "var(--text-muted)",
+                }}
+                className="relative rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors"
               >
                 {active && (
                   <motion.span
                     layoutId="projects-filter-pill"
                     transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-indigo-500/35 to-cyan-500/30 ring-1 ring-cyan-400/45"
+                    style={{
+                      background:
+                        "linear-gradient(135deg, var(--accent-1), var(--accent-2))",
+                    }}
+                    className="absolute inset-0 -z-10 rounded-xl shadow-sm"
                   />
                 )}
                 {category}
@@ -99,53 +114,82 @@ export default function ProjectsPage() {
             >
               <SpotlightCard
                 enableTilt={!professorMode && !isFlagship}
-                spotlightColor={
-                  isFlagship
-                    ? "rgba(34, 211, 238, 0.24)"
-                    : "rgba(99, 102, 241, 0.24)"
-                }
                 className="h-full"
               >
                 <div className="flex h-full flex-col justify-between p-6">
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-indigo-300">
+                      <span
+                        style={{
+                          backgroundColor: "var(--wash-1)",
+                          borderColor: "var(--card-border)",
+                          color: "var(--accent-1)",
+                        }}
+                        className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold"
+                      >
                         {isFlagship ? (
-                          <Sparkles className="h-3 w-3 text-cyan-300" />
+                          <Sparkles className="h-3 w-3" />
                         ) : (
                           <Code2 className="h-3 w-3" />
                         )}
                         {project.category}
                       </span>
-                      <div className="flex items-center gap-2 font-mono text-[11px] text-[#94A3B8]">
+                      <div
+                        style={{ color: "var(--text-subtle)" }}
+                        className="flex items-center gap-2 font-mono text-[11px]"
+                      >
                         <span>{project.period}</span>
                         {project.status && (
-                          <span className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 text-[10px] text-cyan-300">
+                          <span
+                            style={{
+                              backgroundColor: "var(--pill-bg)",
+                              borderColor: "var(--card-border)",
+                              color: "var(--accent-1)",
+                            }}
+                            className="rounded-md border px-2 py-0.5 text-[10px] font-semibold"
+                          >
                             {project.status}
                           </span>
                         )}
                       </div>
                     </div>
 
-                    <h2 className="mt-4 font-display text-xl font-bold leading-snug text-[#F8FAFC]">
+                    <h2
+                      style={{ color: "var(--text-main)" }}
+                      className="mt-4 font-display text-xl font-bold leading-snug"
+                    >
                       {project.title}
                     </h2>
-                    <p className="mt-1 font-mono text-xs text-cyan-300/90">
+                    <p
+                      style={{ color: "var(--accent-2)" }}
+                      className="mt-1 font-mono text-xs font-medium"
+                    >
                       {project.role}
                     </p>
-                    <p className="mt-3 text-sm leading-relaxed text-[#94A3B8]">
+                    <p
+                      style={{ color: "var(--text-muted)" }}
+                      className="mt-3 text-sm leading-relaxed"
+                    >
                       {project.description}
                     </p>
 
                     {isFlagship && <SurgeTicketSim />}
                   </div>
 
-                  <div className="mt-6 border-t border-white/[0.08] pt-4">
+                  <div
+                    style={{ borderColor: "var(--card-border)" }}
+                    className="mt-6 border-t pt-4"
+                  >
                     <div className="flex flex-wrap gap-1.5">
                       {project.stack.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-md border border-white/[0.07] bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-[#CBD5E1]"
+                          style={{
+                            backgroundColor: "var(--pill-bg)",
+                            borderColor: "var(--card-border)",
+                            color: "var(--text-main)",
+                          }}
+                          className="rounded-md border px-2 py-0.5 font-mono text-[10px]"
                         >
                           {tech}
                         </span>
@@ -153,7 +197,10 @@ export default function ProjectsPage() {
                     </div>
 
                     <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] text-[#64748B]">
+                      <span
+                        style={{ color: "var(--text-subtle)" }}
+                        className="font-mono text-[11px]"
+                      >
                         {project.metrics}
                       </span>
                       <div className="flex items-center gap-2">
@@ -162,7 +209,12 @@ export default function ProjectsPage() {
                             href={project.githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 rounded-lg border border-white/[0.1] bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-[#E2E8F0] transition hover:border-cyan-400/50 hover:text-white"
+                            style={{
+                              backgroundColor: "var(--pill-bg)",
+                              borderColor: "var(--card-border)",
+                              color: "var(--text-main)",
+                            }}
+                            className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition hover:opacity-85"
                           >
                             <Github className="h-3.5 w-3.5" />
                             <span>GitHub</span>
@@ -172,7 +224,12 @@ export default function ProjectsPage() {
                         <button
                           type="button"
                           onClick={() => setSelectedProject(project)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-400/35 bg-indigo-500/15 px-3 py-1.5 text-xs font-medium text-indigo-200 transition hover:border-cyan-400/50 hover:bg-indigo-500/25"
+                          style={{
+                            backgroundColor: "var(--wash-1)",
+                            borderColor: "var(--accent-1)",
+                            color: "var(--accent-1)",
+                          }}
+                          className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition hover:opacity-85"
                         >
                           <BookOpen className="h-3.5 w-3.5" />
                           <span>Case Study</span>
@@ -194,7 +251,7 @@ export default function ProjectsPage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-[95] flex items-center justify-center bg-black/75 px-4 backdrop-blur-sm"
+            className="fixed inset-0 z-[95] flex items-center justify-center bg-black/60 px-4 backdrop-blur-sm"
             role="dialog"
             aria-modal="true"
             aria-label={selectedProject.title}
@@ -204,18 +261,29 @@ export default function ProjectsPage() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xl rounded-2xl border border-white/[0.12] bg-[#0B0E16] p-6 shadow-2xl sm:p-7"
+              style={{
+                backgroundColor: "var(--card-inner)",
+                borderColor: "var(--card-border)",
+                color: "var(--text-main)",
+              }}
+              className="w-full max-w-xl rounded-2xl border p-6 shadow-2xl sm:p-7"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-cyan-300">
+                  <span
+                    style={{ color: "var(--accent-1)" }}
+                    className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold"
+                  >
                     <Layers className="h-3.5 w-3.5" />
                     {selectedProject.category} • {selectedProject.period}
                   </span>
-                  <h3 className="mt-1.5 font-display text-2xl font-bold text-[#F8FAFC]">
+                  <h3 className="mt-1.5 font-display text-2xl font-bold">
                     {selectedProject.title}
                   </h3>
-                  <p className="mt-1 font-mono text-xs text-indigo-300">
+                  <p
+                    style={{ color: "var(--accent-2)" }}
+                    className="mt-1 font-mono text-xs font-medium"
+                  >
                     {selectedProject.role}
                   </p>
                 </div>
@@ -223,24 +291,46 @@ export default function ProjectsPage() {
                   type="button"
                   onClick={() => setSelectedProject(null)}
                   aria-label="Close case study"
-                  className="rounded-lg border border-white/[0.08] p-1.5 text-[#94A3B8] hover:text-white"
+                  style={{
+                    borderColor: "var(--card-border)",
+                    color: "var(--text-muted)",
+                  }}
+                  className="rounded-lg border p-1.5"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              <p className="mt-4 text-sm leading-relaxed text-[#CBD5E1]">
+              <p
+                style={{ color: "var(--text-muted)" }}
+                className="mt-4 text-sm leading-relaxed"
+              >
                 {selectedProject.description}
               </p>
 
-              <div className="mt-5 rounded-xl border border-white/[0.08] bg-white/[0.02] p-4">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-cyan-300">
+              <div
+                style={{
+                  backgroundColor: "var(--pill-bg)",
+                  borderColor: "var(--card-border)",
+                }}
+                className="mt-5 rounded-xl border p-4"
+              >
+                <p
+                  style={{ color: "var(--accent-1)" }}
+                  className="font-mono text-[11px] font-semibold uppercase tracking-wider"
+                >
                   Engineering Highlights
                 </p>
-                <ul className="mt-2.5 space-y-2 text-sm text-[#94A3B8]">
+                <ul
+                  style={{ color: "var(--text-muted)" }}
+                  className="mt-2.5 space-y-2 text-sm"
+                >
                   {selectedProject.highlights.map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-400" />
+                      <span
+                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: "var(--accent-1)" }}
+                      />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -251,20 +341,32 @@ export default function ProjectsPage() {
                 {selectedProject.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-md border border-white/[0.08] bg-white/[0.04] px-2.5 py-1 font-mono text-xs text-[#E2E8F0]"
+                    style={{
+                      backgroundColor: "var(--pill-bg)",
+                      borderColor: "var(--card-border)",
+                    }}
+                    className="rounded-md border px-2.5 py-1 font-mono text-xs"
                   >
                     {tech}
                   </span>
                 ))}
               </div>
 
-              <div className="mt-6 flex items-center justify-end gap-3 border-t border-white/[0.08] pt-4">
+              <div
+                style={{ borderColor: "var(--card-border)" }}
+                className="mt-6 flex items-center justify-end gap-3 border-t pt-4"
+              >
                 {selectedProject.githubUrl && (
                   <a
                     href={selectedProject.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/40 bg-cyan-500/15 px-4 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/25"
+                    style={{
+                      backgroundColor: "var(--wash-1)",
+                      borderColor: "var(--accent-1)",
+                      color: "var(--accent-1)",
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-xl border px-4 py-2 text-xs font-semibold"
                   >
                     <Github className="h-3.5 w-3.5" />
                     View Repository
@@ -274,7 +376,11 @@ export default function ProjectsPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedProject(null)}
-                  className="rounded-xl border border-white/[0.1] bg-white/[0.04] px-4 py-2 text-xs font-medium text-[#E2E8F0] hover:bg-white/[0.08]"
+                  style={{
+                    backgroundColor: "var(--pill-bg)",
+                    borderColor: "var(--card-border)",
+                  }}
+                  className="rounded-xl border px-4 py-2 text-xs font-medium"
                 >
                   Close
                 </button>

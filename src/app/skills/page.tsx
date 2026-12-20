@@ -17,19 +17,28 @@ export default function SkillsPage() {
   return (
     <main className="mx-auto max-w-7xl px-4 pt-28 pb-20 sm:px-6">
       <header className="mb-10">
-        <p className="font-mono text-xs uppercase tracking-[0.22em] text-cyan-300">
+        <p
+          style={{ color: "var(--accent-1)" }}
+          className="font-mono text-xs font-semibold uppercase tracking-[0.22em]"
+        >
           03 / SKILLS
         </p>
-        <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-5xl">
+        <h1
+          style={{ color: "var(--text-main)" }}
+          className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-5xl"
+        >
           Technical Arsenal &amp; CS Fundamentals
         </h1>
       </header>
 
-      {/* Interactive Category Tabs */}
       <div
         role="tablist"
         aria-label="Skill categories"
-        className="mb-8 inline-flex flex-wrap gap-1.5 rounded-2xl border border-white/[0.08] bg-[rgba(13,16,24,0.8)] p-1.5 backdrop-blur-md"
+        style={{
+          backgroundColor: "var(--card-inner)",
+          borderColor: "var(--card-border)",
+        }}
+        className="mb-8 inline-flex flex-wrap gap-1.5 rounded-2xl border p-1.5 shadow-sm backdrop-blur-md"
       >
         {SKILL_GROUPS.map((group) => {
           const active = group.id === activeGroupId;
@@ -40,15 +49,20 @@ export default function SkillsPage() {
               role="tab"
               aria-selected={active}
               onClick={() => setActiveGroupId(group.id)}
-              className={`relative rounded-xl px-4 py-2 text-xs font-medium transition-colors ${
-                active ? "text-white" : "text-[#94A3B8] hover:text-white"
-              }`}
+              style={{
+                color: active ? "#FFFFFF" : "var(--text-muted)",
+              }}
+              className="relative rounded-xl px-4 py-2 text-xs font-semibold transition-colors"
             >
               {active && (
                 <motion.span
                   layoutId="skills-tab-pill"
                   transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-indigo-500/35 to-cyan-500/30 ring-1 ring-cyan-400/45"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, var(--accent-1), var(--accent-2))",
+                  }}
+                  className="absolute inset-0 -z-10 rounded-xl shadow-sm"
                 />
               )}
               {group.label}
@@ -57,7 +71,6 @@ export default function SkillsPage() {
         })}
       </div>
 
-      {/* Animated Glowing Proficiency Cards */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {currentGroup.skills.map((skill, idx) => (
           <SpotlightCard
@@ -66,16 +79,30 @@ export default function SkillsPage() {
           >
             <div className="p-5 sm:p-6">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="font-display text-lg font-bold text-[#F8FAFC]">
+                <h2
+                  style={{ color: "var(--text-main)" }}
+                  className="font-display text-lg font-bold"
+                >
                   {skill.name}
                 </h2>
-                <span className="font-mono text-xs font-semibold text-cyan-300">
+                <span
+                  style={{ color: "var(--accent-1)" }}
+                  className="font-mono text-xs font-bold"
+                >
                   {skill.level}%
                 </span>
               </div>
-              <p className="mt-1 text-xs text-[#94A3B8]">{skill.note}</p>
+              <p
+                style={{ color: "var(--text-muted)" }}
+                className="mt-1 text-xs"
+              >
+                {skill.note}
+              </p>
 
-              <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-white/[0.07]">
+              <div
+                style={{ backgroundColor: "var(--pill-bg)" }}
+                className="mt-4 h-2 w-full overflow-hidden rounded-full"
+              >
                 <motion.div
                   initial={prefersReduced ? false : { width: 0 }}
                   animate={{ width: `${skill.level}%` }}
@@ -84,7 +111,11 @@ export default function SkillsPage() {
                     delay: idx * 0.05,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400 shadow-[0_0_14px_rgba(34,211,238,0.5)]"
+                  style={{
+                    background:
+                      "linear-gradient(90deg, var(--accent-1), var(--accent-2))",
+                  }}
+                  className="h-full rounded-full"
                 />
               </div>
             </div>

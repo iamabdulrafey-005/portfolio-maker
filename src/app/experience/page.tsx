@@ -11,19 +11,28 @@ export default function ExperiencePage() {
   return (
     <main className="mx-auto max-w-6xl px-4 pt-28 pb-20 sm:px-6">
       <header className="mb-12">
-        <p className="font-mono text-xs uppercase tracking-[0.22em] text-cyan-300">
+        <p
+          style={{ color: "var(--accent-1)" }}
+          className="font-mono text-xs font-semibold uppercase tracking-[0.22em]"
+        >
           04 / EXPERIENCE
         </p>
-        <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-5xl">
+        <h1
+          style={{ color: "var(--text-main)" }}
+          className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-5xl"
+        >
           Architecture &amp; Commercial Operations
         </h1>
       </header>
 
-      {/* Alternating Vertical Timeline with Glowing Dots */}
       <div className="relative">
         <div
           aria-hidden="true"
-          className="absolute bottom-2 left-4 top-2 w-[2px] bg-gradient-to-b from-indigo-500 via-cyan-400 to-emerald-400 md:left-1/2 md:-translate-x-1/2"
+          style={{
+            background:
+              "linear-gradient(180deg, var(--accent-1), var(--accent-2))",
+          }}
+          className="absolute bottom-2 left-4 top-2 w-[2px] md:left-1/2 md:-translate-x-1/2"
         />
 
         <div className="space-y-8">
@@ -34,12 +43,18 @@ export default function ExperiencePage() {
                 key={exp.id}
                 className="relative grid grid-cols-1 md:grid-cols-2 md:gap-10"
               >
-                {/* Glowing Milestone Dot */}
                 <span
                   aria-hidden="true"
-                  className="absolute left-4 top-7 z-10 flex h-5 w-5 -translate-x-1/2 items-center justify-center rounded-full border border-cyan-400/70 bg-[#05060A] shadow-[0_0_16px_rgba(34,211,238,0.65)] md:left-1/2"
+                  style={{
+                    backgroundColor: "var(--card-inner)",
+                    borderColor: "var(--accent-1)",
+                  }}
+                  className="absolute left-4 top-7 z-10 flex h-5 w-5 -translate-x-1/2 items-center justify-center rounded-full border-2 shadow-md md:left-1/2"
                 >
-                  <Briefcase className="h-2.5 w-2.5 text-cyan-300" />
+                  <Briefcase
+                    className="h-2.5 w-2.5"
+                    style={{ color: "var(--accent-1)" }}
+                  />
                 </span>
 
                 <div
@@ -50,40 +65,66 @@ export default function ExperiencePage() {
                   <SpotlightCard enableTilt={!professorMode}>
                     <div className="p-6">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] text-emerald-300">
+                        <span className="rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-600 dark:text-emerald-300">
                           {exp.badge}
                         </span>
-                        <span className="font-mono text-xs text-cyan-300">
+                        <span
+                          style={{ color: "var(--accent-1)" }}
+                          className="font-mono text-xs font-semibold"
+                        >
                           {exp.period}
                         </span>
                       </div>
 
-                      <h2 className="mt-3 font-display text-xl font-bold text-[#F8FAFC]">
+                      <h2
+                        style={{ color: "var(--text-main)" }}
+                        className="mt-3 font-display text-xl font-bold"
+                      >
                         {exp.role}
                       </h2>
-                      <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#CBD5E1]">
-                        <span className="font-medium">{exp.organization}</span>
-                        <span className="text-[#475569]">•</span>
-                        <span className="inline-flex items-center gap-1 text-[#94A3B8]">
-                          <MapPin className="h-3 w-3 text-cyan-300" />
+                      <p
+                        style={{ color: "var(--text-muted)" }}
+                        className="mt-1 flex flex-wrap items-center gap-2 text-xs"
+                      >
+                        <span className="font-semibold">{exp.organization}</span>
+                        <span>•</span>
+                        <span className="inline-flex items-center gap-1">
+                          <MapPin
+                            className="h-3 w-3"
+                            style={{ color: "var(--accent-2)" }}
+                          />
                           {exp.location}
                         </span>
                       </p>
 
-                      <ul className="mt-4 space-y-2 text-sm leading-relaxed text-[#94A3B8]">
+                      <ul
+                        style={{ color: "var(--text-muted)" }}
+                        className="mt-4 space-y-2 text-sm leading-relaxed"
+                      >
                         {exp.bullets.map((b) => (
                           <li key={b} className="flex items-start gap-2.5">
-                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
+                            <span
+                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
+                              style={{ backgroundColor: "var(--accent-1)" }}
+                            />
                             <span>{b}</span>
                           </li>
                         ))}
                       </ul>
 
-                      <div className="mt-4 flex flex-wrap gap-1.5 border-t border-white/[0.08] pt-3">
+                      <div
+                        style={{ borderColor: "var(--card-border)" }}
+                        className="mt-4 flex flex-wrap gap-1.5 border-t pt-3"
+                      >
                         {exp.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-0.5 font-mono text-[10px] text-[#CBD5E1]"
+                            style={{
+                              backgroundColor: "var(--pill-bg)",
+                              borderColor: "var(--card-border)",
+                              color: "var(--text-main)",
+                            }}
+                            className="rounded-md border px-2.5 py-0.5 font-mono text-[10px]"
                           >
                             {tag}
                           </span>

@@ -40,8 +40,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05060a",
-  colorScheme: "dark",
+  themeColor: "#F6F4EF",
 };
 
 export default function RootLayout({
@@ -52,9 +51,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} dark`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[#05060a] text-[#F8FAFC] antialiased selection:bg-indigo-500/35">
+      <body className="min-h-screen antialiased">
         <AppShell>{children}</AppShell>
       </body>
     </html>

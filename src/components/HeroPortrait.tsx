@@ -9,30 +9,26 @@ const ORBIT_PILLS = [
   {
     label: "Next.js",
     icon: Layers,
-    pos: "-top-3 left-4 sm:-left-4",
+    pos: "top-2 -left-2 sm:-left-6",
     delay: 0,
-    color: "border-indigo-400/40 bg-[#0B0E16]/90 text-indigo-200",
   },
   {
     label: "PostgreSQL",
     icon: Database,
-    pos: "top-10 -right-3 sm:-right-6",
+    pos: "top-14 -right-3 sm:-right-8",
     delay: 0.7,
-    color: "border-cyan-400/40 bg-[#0B0E16]/90 text-cyan-200",
   },
   {
     label: "AI & LLMs",
     icon: Cpu,
-    pos: "bottom-10 -left-3 sm:-left-6",
+    pos: "bottom-14 -left-3 sm:-left-7",
     delay: 1.3,
-    color: "border-emerald-400/40 bg-[#0B0E16]/90 text-emerald-200",
   },
   {
     label: "C++ / Java",
     icon: Terminal,
-    pos: "-bottom-3 right-6 sm:-right-4",
+    pos: "bottom-2 -right-1 sm:-right-5",
     delay: 1.9,
-    color: "border-indigo-400/40 bg-[#0B0E16]/90 text-cyan-200",
   },
 ];
 
@@ -53,7 +49,7 @@ export function HeroPortrait({
     const rect = frameRef.current.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
-    frameRef.current.style.transform = `perspective(900px) rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg)`;
+    frameRef.current.style.transform = `perspective(900px) rotateX(${(-y * 9).toFixed(2)}deg) rotateY(${(x * 9).toFixed(2)}deg)`;
   };
 
   const handleMouseLeave = () => {
@@ -62,65 +58,74 @@ export function HeroPortrait({
   };
 
   const sizeClass = compact
-    ? "h-56 w-56 sm:h-64 sm:w-64"
+    ? "h-52 w-52 sm:h-60 sm:w-60"
     : "h-64 w-64 sm:h-80 sm:w-80";
 
   return (
     <div className="relative mx-auto flex items-center justify-center py-6">
-      {/* Ambient Cyber Halo */}
+      {/* Ambient Aura */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute h-72 w-72 rounded-full bg-gradient-to-tr from-indigo-500/25 via-cyan-400/18 to-emerald-400/15 blur-3xl sm:h-96 sm:w-96"
+        className="pointer-events-none absolute h-72 w-72 rounded-full blur-3xl sm:h-96 sm:w-96"
+        style={{
+          background:
+            "radial-gradient(circle, var(--wash-1) 0%, var(--wash-2) 55%, transparent 75%)",
+        }}
       />
 
-      {/* 3D Tilt Cyber-Frame */}
+      {/* 3D Tilt Circular Frame */}
       <div
         ref={frameRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         className={`relative ${sizeClass} transition-transform duration-300 ease-out will-change-transform`}
       >
-        {/* Outer Glowing Ring */}
-        <div className="absolute -inset-[2px] rounded-[2.25rem] bg-gradient-to-br from-indigo-500/65 via-cyan-400/50 to-emerald-400/45 opacity-85 blur-[1px]" />
+        {/* Dashed Rotating Orbital Ring (matches reference) */}
+        <div
+          aria-hidden="true"
+          className="animate-orbit-slow pointer-events-none absolute -inset-4 rounded-full border-[1.5px] border-dashed opacity-70"
+          style={{ borderColor: "var(--accent-1)" }}
+        />
 
-        {/* Inner Portrait Container */}
-        <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[2.15rem] border border-white/15 bg-[#0B0E16]">
+        {/* Crisp Gradient Circle Rim */}
+        <div
+          aria-hidden="true"
+          className="absolute -inset-[3px] rounded-full opacity-90"
+          style={{
+            background:
+              "linear-gradient(135deg, var(--accent-1), var(--accent-2))",
+          }}
+        />
+
+        {/* Inner Circular Headshot */}
+        <div
+          className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border-2"
+          style={{
+            borderColor: "var(--page-bg)",
+            backgroundColor: "#24272b",
+          }}
+        >
           {!imgFailed ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={PROFILE.contact.avatarPath}
               alt="Abdul Rafay portrait"
               onError={() => setImgFailed(true)}
-              className="h-full w-full object-cover object-top"
+              className="h-full w-full scale-[1.09] object-cover object-center"
             />
           ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_30%_25%,rgba(99,102,241,0.28),transparent_60%),radial-gradient(circle_at_75%_75%,rgba(34,211,238,0.2),transparent_60%),#0B0E16] p-6 text-center">
-              <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-cyan-400/40 bg-indigo-500/15 font-display text-3xl font-bold text-[#F8FAFC] shadow-[0_0_32px_rgba(34,211,238,0.22)]">
+            <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
+              <div
+                className="flex h-20 w-20 items-center justify-center rounded-full border font-display text-3xl font-bold text-white"
+                style={{ borderColor: "var(--accent-1)" }}
+              >
                 AR
               </div>
-              <p className="mt-4 font-mono text-xs font-semibold tracking-widest text-cyan-300">
+              <p className="mt-3 font-mono text-xs font-semibold tracking-widest text-white">
                 ABDUL RAFAY
-              </p>
-              <p className="mt-1 font-mono text-[10px] text-[#94A3B8]">
-                BSCS • Qarshi University
               </p>
             </div>
           )}
-
-          {/* Subtle Cyber Scanline Vignette */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05060A]/65 via-transparent to-transparent"
-          />
-          <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border border-white/10 bg-black/60 px-3 py-1.5 backdrop-blur-md">
-            <span className="font-mono text-[10px] text-cyan-300">
-              QU-BSCS // SEM 05
-            </span>
-            <span className="flex items-center gap-1.5 font-mono text-[10px] text-emerald-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              LAHORE, PK
-            </span>
-          </div>
         </div>
 
         {/* 4 Orbiting Floating Tech Pills */}
@@ -141,9 +146,17 @@ export function HeroPortrait({
                   ease: "easeInOut",
                   delay: pill.delay,
                 }}
-                className={`absolute ${pill.pos} z-20 inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 font-mono text-[11px] font-medium shadow-[0_8px_24px_rgba(0,0,0,0.5)] backdrop-blur-xl ${pill.color}`}
+                style={{
+                  backgroundColor: "var(--card-inner)",
+                  borderColor: "var(--card-border)",
+                  color: "var(--text-main)",
+                }}
+                className={`absolute ${pill.pos} z-20 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-mono text-[11px] font-semibold shadow-lg backdrop-blur-xl`}
               >
-                <Icon className="h-3.5 w-3.5" />
+                <Icon
+                  className="h-3.5 w-3.5"
+                  style={{ color: "var(--accent-1)" }}
+                />
                 <span>{pill.label}</span>
               </motion.div>
             );

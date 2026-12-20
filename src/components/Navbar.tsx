@@ -10,14 +10,19 @@ import {
   GraduationCap,
   Mail,
   Menu,
+  Moon,
   Sparkles,
+  Sun,
   X,
 } from "lucide-react";
+import { type SurfaceMode } from "./AppShell";
 import { Magnetic } from "./MagneticButton";
 
 interface NavbarProps {
   professorMode: boolean;
+  surfaceMode: SurfaceMode;
   onToggleMode: () => void;
+  onToggleSurface: () => void;
   onOpenCommandPalette: () => void;
 }
 
@@ -34,7 +39,9 @@ const NAV_ITEMS = [
 
 export function Navbar({
   professorMode,
+  surfaceMode,
   onToggleMode,
+  onToggleSurface,
   onOpenCommandPalette,
 }: NavbarProps) {
   const pathname = usePathname();
@@ -44,14 +51,25 @@ export function Navbar({
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
       <nav
         aria-label="Primary Navigation"
-        className="mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-2xl border border-white/[0.08] bg-[rgba(13,16,24,0.82)] px-3 py-2.5 shadow-[0_12px_40px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:px-4"
+        style={{
+          backgroundColor: "var(--nav-bg)",
+          borderColor: "var(--card-border)",
+        }}
+        className="mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-2xl border px-3 py-2.5 shadow-lg backdrop-blur-xl sm:px-4"
       >
         {/* Brand Monogram */}
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2 rounded-xl px-1.5 py-1 text-sm font-semibold tracking-tight text-[#F8FAFC] transition hover:text-cyan-300"
+          style={{ color: "var(--text-main)" }}
+          className="flex shrink-0 items-center gap-2 rounded-xl px-1.5 py-1 text-sm font-semibold tracking-tight transition hover:opacity-85"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-indigo-400/35 bg-gradient-to-br from-indigo-500/25 to-cyan-500/20 font-mono text-xs font-bold text-cyan-200">
+          <span
+            style={{
+              background:
+                "linear-gradient(135deg, var(--accent-1), var(--accent-2))",
+            }}
+            className="flex h-8 w-8 items-center justify-center rounded-lg font-mono text-xs font-bold text-white shadow-sm"
+          >
             AR
           </span>
           <span className="hidden font-display text-sm font-bold tracking-wide xl:inline">
@@ -67,19 +85,24 @@ export function Navbar({
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className={`relative inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
-                    active
-                      ? "text-white"
+                  style={{
+                    color: active
+                      ? "#FFFFFF"
                       : item.isArcade
-                      ? "text-cyan-300 hover:bg-cyan-500/10"
-                      : "text-[#94A3B8] hover:bg-white/[0.05] hover:text-[#F8FAFC]"
-                  }`}
+                      ? "var(--accent-1)"
+                      : "var(--text-muted)",
+                  }}
+                  className="relative inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-opacity hover:opacity-90"
                 >
                   {active && (
                     <motion.span
                       layoutId="nav-active-pill"
                       transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 -z-10 rounded-lg bg-gradient-to-r from-indigo-500/30 to-cyan-500/25 ring-1 ring-cyan-400/40"
+                      style={{
+                        background:
+                          "linear-gradient(135deg, var(--accent-1), var(--accent-2))",
+                      }}
+                      className="absolute inset-0 -z-10 rounded-lg shadow-sm"
                     />
                   )}
                   {item.isArcade && <Gamepad2 className="h-3.5 w-3.5" />}
@@ -91,43 +114,74 @@ export function Navbar({
         </ul>
 
         {/* Right Controls */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* Light Canvas / Dark Mode Toggle */}
+          <button
+            type="button"
+            onClick={onToggleSurface}
+            aria-label="Toggle light or dark canvas"
+            title={
+              surfaceMode === "light"
+                ? "Switch to Cyber Dark Canvas"
+                : "Switch to Light Editorial Canvas"
+            }
+            style={{
+              backgroundColor: "var(--pill-bg)",
+              borderColor: "var(--card-border)",
+              color: "var(--text-main)",
+            }}
+            className="flex h-8 w-8 items-center justify-center rounded-xl border transition hover:opacity-80"
+          >
+            {surfaceMode === "light" ? (
+              <Moon className="h-3.5 w-3.5" />
+            ) : (
+              <Sun className="h-3.5 w-3.5 text-amber-300" />
+            )}
+          </button>
+
           {/* Professor Mode Toggle */}
           <button
             type="button"
             onClick={onToggleMode}
             aria-pressed={professorMode}
             title="Toggle distraction-free Academic Professor CV Mode"
-            className="relative flex items-center rounded-xl border border-white/[0.1] bg-black/40 p-1 text-[11px] font-medium transition hover:border-white/[0.2]"
+            style={{
+              backgroundColor: "var(--pill-bg)",
+              borderColor: "var(--card-border)",
+            }}
+            className="relative flex items-center rounded-xl border p-1 text-[11px] font-medium transition"
           >
             <span
-              className={`relative z-10 flex items-center gap-1 rounded-lg px-2 py-1 transition-colors ${
-                !professorMode ? "text-white" : "text-[#94A3B8]"
-              }`}
+              style={{
+                color: !professorMode ? "#FFFFFF" : "var(--text-muted)",
+              }}
+              className="relative z-10 flex items-center gap-1 rounded-lg px-2 py-1 transition-colors"
             >
               {!professorMode && (
                 <motion.span
                   layoutId="mode-pill"
                   transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 -z-10 rounded-lg bg-indigo-500/30 ring-1 ring-indigo-400/50"
+                  style={{ backgroundColor: "var(--accent-1)" }}
+                  className="absolute inset-0 -z-10 rounded-lg"
                 />
               )}
-              <Sparkles className="h-3 w-3 text-cyan-300" />
+              <Sparkles className="h-3 w-3" />
               <span className="hidden sm:inline">Showcase</span>
             </span>
             <span
-              className={`relative z-10 flex items-center gap-1 rounded-lg px-2 py-1 transition-colors ${
-                professorMode ? "text-white" : "text-[#94A3B8]"
-              }`}
+              style={{
+                color: professorMode ? "#FFFFFF" : "var(--text-muted)",
+              }}
+              className="relative z-10 flex items-center gap-1 rounded-lg px-2 py-1 transition-colors"
             >
               {professorMode && (
                 <motion.span
                   layoutId="mode-pill"
                   transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 -z-10 rounded-lg bg-emerald-500/25 ring-1 ring-emerald-400/50"
+                  className="absolute inset-0 -z-10 rounded-lg bg-emerald-600"
                 />
               )}
-              <GraduationCap className="h-3 w-3 text-emerald-300" />
+              <GraduationCap className="h-3 w-3" />
               <span className="hidden sm:inline">Professor</span>
             </span>
           </button>
@@ -137,9 +191,14 @@ export function Navbar({
             type="button"
             onClick={onOpenCommandPalette}
             aria-label="Open quick command palette"
-            className="hidden items-center gap-1 rounded-xl border border-white/[0.08] bg-white/[0.03] px-2.5 py-1.5 font-mono text-[11px] text-[#94A3B8] transition hover:border-cyan-400/40 hover:text-[#F8FAFC] sm:flex"
+            style={{
+              backgroundColor: "var(--pill-bg)",
+              borderColor: "var(--card-border)",
+              color: "var(--text-muted)",
+            }}
+            className="hidden items-center gap-1 rounded-xl border px-2.5 py-1.5 font-mono text-[11px] transition hover:opacity-85 sm:flex"
           >
-            <Command className="h-3 w-3 text-cyan-300" />
+            <Command className="h-3 w-3" style={{ color: "var(--accent-1)" }} />
             <span>K</span>
           </button>
 
@@ -147,7 +206,11 @@ export function Navbar({
           <Magnetic disabled={professorMode}>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 px-3 py-1.5 text-xs font-semibold text-white shadow-[0_0_22px_rgba(99,102,241,0.3)] transition hover:brightness-110"
+              style={{
+                background:
+                  "linear-gradient(135deg, var(--accent-1), var(--accent-2))",
+              }}
+              className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold text-white shadow-md transition hover:brightness-110"
             >
               <Mail className="h-3.5 w-3.5" />
               <span>Contact Me</span>
@@ -159,7 +222,11 @@ export function Navbar({
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] text-[#94A3B8] transition hover:text-white lg:hidden"
+            style={{
+              borderColor: "var(--card-border)",
+              color: "var(--text-main)",
+            }}
+            className="flex h-8 w-8 items-center justify-center rounded-lg border lg:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -174,7 +241,11 @@ export function Navbar({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="mx-auto mt-2 max-w-7xl rounded-2xl border border-white/[0.08] bg-[rgba(13,16,24,0.96)] p-4 backdrop-blur-xl lg:hidden"
+            style={{
+              backgroundColor: "var(--card-inner)",
+              borderColor: "var(--card-border)",
+            }}
+            className="mx-auto mt-2 max-w-7xl rounded-2xl border p-4 shadow-xl backdrop-blur-xl lg:hidden"
           >
             <div className="grid grid-cols-2 gap-2">
               {NAV_ITEMS.map((item) => {
@@ -184,15 +255,16 @@ export function Navbar({
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition ${
-                      active
-                        ? "border-cyan-400/50 bg-cyan-500/15 text-white"
-                        : "border-white/[0.06] bg-white/[0.02] text-[#CBD5E1] hover:border-indigo-400/40 hover:text-white"
-                    }`}
+                    style={{
+                      background: active
+                        ? "linear-gradient(135deg, var(--accent-1), var(--accent-2))"
+                        : "var(--pill-bg)",
+                      borderColor: "var(--card-border)",
+                      color: active ? "#FFFFFF" : "var(--text-main)",
+                    }}
+                    className="flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium"
                   >
-                    {item.isArcade && (
-                      <Gamepad2 className="h-3.5 w-3.5 text-cyan-300" />
-                    )}
+                    {item.isArcade && <Gamepad2 className="h-3.5 w-3.5" />}
                     <span>{item.label}</span>
                   </Link>
                 );
@@ -204,7 +276,11 @@ export function Navbar({
                 setMobileOpen(false);
                 onOpenCommandPalette();
               }}
-              className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-500/10 py-2 font-mono text-xs text-cyan-200"
+              style={{
+                borderColor: "var(--card-border)",
+                color: "var(--accent-1)",
+              }}
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border py-2 font-mono text-xs font-semibold"
             >
               <Command className="h-3.5 w-3.5" />
               Quick Launcher (Ctrl+K)

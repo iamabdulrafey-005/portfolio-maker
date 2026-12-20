@@ -103,7 +103,7 @@ export function SurgeTicketSim() {
   const committedCount = seats.filter((s) => s.state === "locked").length;
 
   return (
-    <div className="mt-5 rounded-xl border border-cyan-400/25 bg-black/50 p-4">
+    <div className="mt-5 rounded-xl border border-cyan-400/30 bg-[#0B1020] p-4 text-[#F8FAFC] shadow-lg">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-3">
         <div className="flex items-center gap-2">
           <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-500/15 text-cyan-300">

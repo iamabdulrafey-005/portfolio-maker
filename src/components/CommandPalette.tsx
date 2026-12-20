@@ -328,10 +328,18 @@ export function CommandPalette({
             exit={{ opacity: 0, scale: 0.96, y: -8 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0B0E16]/95 shadow-[0_24px_80px_rgba(0,0,0,0.8)] backdrop-blur-2xl"
+            style={{
+              backgroundColor: "var(--card-inner)",
+              borderColor: "var(--card-border)",
+              color: "var(--text-main)",
+            }}
+            className="w-full max-w-xl overflow-hidden rounded-2xl border shadow-2xl backdrop-blur-2xl"
           >
-            <div className="flex items-center gap-3 border-b border-white/[0.08] px-4 py-3.5">
-              <Search className="h-4 w-4 text-cyan-300" />
+            <div
+              style={{ borderColor: "var(--card-border)" }}
+              className="flex items-center gap-3 border-b px-4 py-3.5"
+            >
+              <Search className="h-4 w-4" style={{ color: "var(--accent-1)" }} />
               <input
                 ref={inputRef}
                 type="text"
@@ -341,13 +349,18 @@ export function CommandPalette({
                   setSelectedIndex(0);
                 }}
                 placeholder="Jump to page, play CS Arcade, copy email, or verify certs..."
-                className="w-full bg-transparent text-sm text-[#F8FAFC] placeholder-[#64748B] focus:outline-none"
+                style={{ color: "var(--text-main)" }}
+                className="w-full bg-transparent text-sm placeholder-[#64748B] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={handleClose}
                 aria-label="Close command palette"
-                className="rounded-lg border border-white/[0.08] p-1 text-[#94A3B8] hover:text-white"
+                style={{
+                  borderColor: "var(--card-border)",
+                  color: "var(--text-muted)",
+                }}
+                className="rounded-lg border p-1"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -367,26 +380,45 @@ export function CommandPalette({
                       type="button"
                       onMouseEnter={() => setSelectedIndex(idx)}
                       onClick={item.run}
-                      className={`flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition ${
-                        active
-                          ? "bg-indigo-500/20 ring-1 ring-cyan-400/40"
-                          : "hover:bg-white/[0.04]"
-                      }`}
+                      style={{
+                        backgroundColor: active ? "var(--wash-1)" : "transparent",
+                        borderColor: active ? "var(--accent-1)" : "transparent",
+                      }}
+                      className="flex w-full items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition"
                     >
                       <div className="flex min-w-0 items-center gap-3">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03]">
+                        <span
+                          style={{
+                            backgroundColor: "var(--pill-bg)",
+                            borderColor: "var(--card-border)",
+                          }}
+                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border"
+                        >
                           {item.icon}
                         </span>
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-medium text-[#F8FAFC]">
+                          <p
+                            style={{ color: "var(--text-main)" }}
+                            className="truncate text-sm font-medium"
+                          >
                             {item.label}
                           </p>
-                          <p className="truncate font-mono text-[11px] text-[#94A3B8]">
+                          <p
+                            style={{ color: "var(--text-muted)" }}
+                            className="truncate font-mono text-[11px]"
+                          >
                             {item.subtitle}
                           </p>
                         </div>
                       </div>
-                      <span className="hidden shrink-0 rounded-md border border-white/[0.08] bg-black/40 px-2 py-0.5 font-mono text-[10px] text-[#94A3B8] sm:inline">
+                      <span
+                        style={{
+                          backgroundColor: "var(--pill-bg)",
+                          borderColor: "var(--card-border)",
+                          color: "var(--text-muted)",
+                        }}
+                        className="hidden shrink-0 rounded-md border px-2 py-0.5 font-mono text-[10px] sm:inline"
+                      >
                         {item.group}
                       </span>
                     </button>

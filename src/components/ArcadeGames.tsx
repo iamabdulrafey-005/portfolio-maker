@@ -170,7 +170,7 @@ function SurgeLockDefense() {
 
   return (
     <SpotlightCard enableTilt={false} className="h-full">
-      <div className="flex h-full flex-col justify-between p-5 sm:p-6">
+      <div className="flex h-full flex-col justify-between rounded-[15px] bg-[#0B1020] p-5 text-[#F8FAFC] sm:p-6">
         {/* Header */}
         <div>
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -438,7 +438,7 @@ function CyberHangman() {
 
   return (
     <SpotlightCard enableTilt={false} className="h-full">
-      <div className="flex h-full flex-col justify-between p-5 sm:p-6">
+      <div className="flex h-full flex-col justify-between rounded-[15px] bg-[#0B1020] p-5 text-[#F8FAFC] sm:p-6">
         <div>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>

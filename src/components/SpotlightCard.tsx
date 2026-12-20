@@ -14,7 +14,7 @@ export function SpotlightCard({
   children,
   className = "",
   enableTilt = true,
-  spotlightColor = "rgba(99, 102, 241, 0.24)",
+  spotlightColor,
 }: SpotlightCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
@@ -59,10 +59,12 @@ export function SpotlightCard({
           "--spotlight-x": "50%",
           "--spotlight-y": "50%",
           "--spotlight-opacity": "0",
-          "--spotlight-color": spotlightColor,
+          backgroundColor: "var(--card-bg)",
+          borderColor: "var(--card-border)",
+          ...(spotlightColor ? { "--card-spot": spotlightColor } : {}),
         } as React.CSSProperties
       }
-      className={`group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[rgba(13,16,24,0.78)] backdrop-blur-xl transition-[transform,border-color] duration-300 ease-out will-change-transform hover:border-white/[0.16] ${className}`}
+      className={`group relative overflow-hidden rounded-2xl border shadow-sm backdrop-blur-xl transition-[transform,box-shadow] duration-300 ease-out will-change-transform hover:shadow-xl ${className}`}
     >
       <div
         aria-hidden="true"
@@ -70,12 +72,13 @@ export function SpotlightCard({
         style={{
           opacity: "var(--spotlight-opacity)",
           background:
-            "radial-gradient(420px circle at var(--spotlight-x) var(--spotlight-y), var(--spotlight-color), rgba(34, 211, 238, 0.14) 40%, transparent 74%)",
+            "radial-gradient(400px circle at var(--spotlight-x) var(--spotlight-y), var(--card-spot, var(--wash-1)), var(--wash-2) 45%, transparent 74%)",
         }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-[1px] rounded-[15px] bg-[#0B0E16]/90"
+        style={{ backgroundColor: "var(--card-inner)" }}
+        className="pointer-events-none absolute inset-[1px] rounded-[15px]"
       />
       <div className="relative z-10 h-full">{children}</div>
     </div>
