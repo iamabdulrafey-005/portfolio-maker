@@ -14,7 +14,7 @@ export function SpotlightCard({
   children,
   className = "",
   enableTilt = true,
-  spotlightColor,
+  spotlightColor = "rgba(99, 102, 241, 0.24)",
 }: SpotlightCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
@@ -59,25 +59,23 @@ export function SpotlightCard({
           "--spotlight-x": "50%",
           "--spotlight-y": "50%",
           "--spotlight-opacity": "0",
-          ...(spotlightColor ? { "--card-spotlight": spotlightColor } : {}),
+          "--spotlight-color": spotlightColor,
         } as React.CSSProperties
       }
-      className={`group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[rgba(14,15,24,0.72)] backdrop-blur-xl transition-[transform,border-color] duration-300 ease-out will-change-transform hover:border-white/[0.18] ${className}`}
+      className={`group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[rgba(13,16,24,0.78)] backdrop-blur-xl transition-[transform,border-color] duration-300 ease-out will-change-transform hover:border-white/[0.16] ${className}`}
     >
-      {/* Mouse-tracking spotlight radial border reacting to active section palette */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -inset-px rounded-2xl transition-opacity duration-300"
         style={{
           opacity: "var(--spotlight-opacity)",
           background:
-            "radial-gradient(430px circle at var(--spotlight-x) var(--spotlight-y), var(--card-spotlight, var(--theme-spotlight)), var(--theme-glow-2) 42%, transparent 74%)",
+            "radial-gradient(420px circle at var(--spotlight-x) var(--spotlight-y), var(--spotlight-color), rgba(34, 211, 238, 0.14) 40%, transparent 74%)",
         }}
       />
-      {/* Inner mask to preserve crisp frosted surface */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-[1px] rounded-[15px] bg-[#0B0C14]/88"
+        className="pointer-events-none absolute inset-[1px] rounded-[15px] bg-[#0B0E16]/90"
       />
       <div className="relative z-10 h-full">{children}</div>
     </div>

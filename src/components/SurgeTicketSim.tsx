@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Activity, Lock, Play, RotateCcw, ShieldCheck } from "lucide-react";
+import { Activity, Lock, RotateCcw, ShieldCheck, Zap } from "lucide-react";
 
 type SeatState = "available" | "holding" | "locked";
 
@@ -11,7 +11,9 @@ interface SeatNode {
   txId?: string;
 }
 
-const INITIAL_SEATS: SeatNode[] = Array.from({ length: 12 }, (_, idx) => ({
+const TOTAL_SEATS = 24;
+
+const INITIAL_SEATS: SeatNode[] = Array.from({ length: TOTAL_SEATS }, (_, idx) => ({
   id: `S-${String(idx + 1).padStart(2, "0")}`,
   state: "available",
 }));
@@ -23,7 +25,7 @@ export function SurgeTicketSim() {
   const [requests, setRequests] = useState(0);
   const [rejected, setRejected] = useState(0);
   const [logs, setLogs] = useState<string[]>([
-    "IDLE • Redis SET NX + PostgreSQL SERIALIZABLE guard armed",
+    "IDLE • Redis SET NX + PostgreSQL SERIALIZABLE guard armed (24 seats)",
   ]);
   const timersRef = useRef<number[]>([]);
 
@@ -43,7 +45,9 @@ export function SurgeTicketSim() {
     setSeats(INITIAL_SEATS);
     setRequests(0);
     setRejected(0);
-    setLogs(["IDLE • Redis SET NX + PostgreSQL SERIALIZABLE guard armed"]);
+    setLogs([
+      "IDLE • Redis SET NX + PostgreSQL SERIALIZABLE guard armed (24 seats)",
+    ]);
   };
 
   const runSimulation = () => {
@@ -55,12 +59,11 @@ export function SurgeTicketSim() {
     setRejected(0);
     setLogs(["SURGE START • Dispatching 5,000 concurrent booking threads..."]);
 
-    const steps = 12;
-    for (let i = 0; i < steps; i++) {
+    for (let i = 0; i < TOTAL_SEATS; i++) {
       const t1 = window.setTimeout(() => {
-        const txCode = `TX-${1040 + i * 17}`;
+        const txCode = `TX-${2040 + i * 13}`;
         const seatLabel = `S-${String(i + 1).padStart(2, "0")}`;
-        const reqBurst = Math.round(((i + 1) / steps) * 5000);
+        const reqBurst = Math.round(((i + 1) / TOTAL_SEATS) * 5000);
         const rejBurst = reqBurst - (i + 1);
 
         setRequests(reqBurst);
@@ -72,7 +75,7 @@ export function SurgeTicketSim() {
         );
         setLogs((prev) => [
           `[LOCK] ${txCode} acquired Redis SET NX on ${seatLabel} (TTL 300s)`,
-          `[GUARD] ${Math.floor(5000 / steps) - 1} colliding requests rejected (HTTP 409)`,
+          `[GUARD] ${Math.floor(5000 / TOTAL_SEATS) - 1} colliding requests rejected (HTTP 409)`,
           ...prev.slice(0, 3),
         ]);
 
@@ -82,17 +85,17 @@ export function SurgeTicketSim() {
               idx === i ? { ...s, state: "locked", txId: txCode } : s
             )
           );
-          if (i === steps - 1) {
+          if (i === TOTAL_SEATS - 1) {
             setRunning(false);
             setCompleted(true);
             setLogs((prev) => [
-              `[COMMIT] All 12/12 seats ACID-committed • 4,988 collisions blocked • 0 double-bookings`,
+              `[COMMIT] All 24/24 seats ACID-committed • 4,976 collisions blocked • 0 double-bookings`,
               ...prev.slice(0, 3),
             ]);
           }
-        }, 140);
+        }, 90);
         timersRef.current.push(t2);
-      }, i * 135);
+      }, i * 75);
       timersRef.current.push(t1);
     }
   };
@@ -100,8 +103,7 @@ export function SurgeTicketSim() {
   const committedCount = seats.filter((s) => s.state === "locked").length;
 
   return (
-    <div className="mt-5 rounded-xl border border-cyan-400/20 bg-black/50 p-4">
-      {/* Header Controls */}
+    <div className="mt-5 rounded-xl border border-cyan-400/25 bg-black/50 p-4">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-3">
         <div className="flex items-center gap-2">
           <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-500/15 text-cyan-300">
@@ -109,10 +111,10 @@ export function SurgeTicketSim() {
           </span>
           <div>
             <p className="font-mono text-xs font-semibold text-[#F8FAFC]">
-              SurgeTicket Concurrency Mini-Lab
+              SurgeTicket Concurrency Mini-Lab (24 Seats)
             </p>
             <p className="font-mono text-[10px] text-[#94A3B8]">
-              Atomic Redis Hold + PostgreSQL Transaction Simulator
+              Atomic Redis Locks + PostgreSQL Transaction Isolation
             </p>
           </div>
         </div>
@@ -124,11 +126,11 @@ export function SurgeTicketSim() {
             disabled={running}
             className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-400/40 bg-cyan-500/15 px-3 py-1.5 font-mono text-[11px] font-semibold text-cyan-200 transition hover:bg-cyan-500/25 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <Play className="h-3 w-3" />
+            <Zap className="h-3 w-3 text-amber-300" />
             {running
               ? "Simulating 5,000 Users..."
               : completed
-              ? "Replay Traffic Surge"
+              ? "Replay 5,000-User Surge"
               : "Simulate 5,000 Concurrent Users"}
           </button>
 
@@ -154,18 +156,18 @@ export function SurgeTicketSim() {
           </p>
         </div>
         <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] px-2.5 py-2">
-          <p className="font-mono text-[10px] text-[#94A3B8]">Atomic Locks</p>
+          <p className="font-mono text-[10px] text-[#94A3B8]">Redis Locks</p>
           <p className="font-mono text-sm font-bold text-cyan-300">
-            {committedCount} / 12
+            {committedCount} / {TOTAL_SEATS}
           </p>
         </div>
         <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] px-2.5 py-2">
-          <p className="font-mono text-[10px] text-[#94A3B8]">409 Rejected</p>
+          <p className="font-mono text-[10px] text-[#94A3B8]">409 Blocked</p>
           <p className="font-mono text-sm font-bold text-indigo-300">
             {rejected.toLocaleString()}
           </p>
         </div>
-        <div className="rounded-lg border border-emerald-400/20 bg-emerald-500/10 px-2.5 py-2">
+        <div className="rounded-lg border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-2">
           <p className="font-mono text-[10px] text-emerald-300">
             Double-Bookings
           </p>
@@ -175,8 +177,8 @@ export function SurgeTicketSim() {
         </div>
       </div>
 
-      {/* 12-Seat Atomic Matrix */}
-      <div className="mt-3 grid grid-cols-4 gap-1.5 sm:grid-cols-6">
+      {/* 24-Seat Atomic Matrix */}
+      <div className="mt-3 grid grid-cols-4 gap-1.5 sm:grid-cols-6 md:grid-cols-8">
         {seats.map((seat) => {
           const style =
             seat.state === "locked"
@@ -198,7 +200,7 @@ export function SurgeTicketSim() {
       </div>
 
       {/* Transaction Telemetry Feed */}
-      <div className="mt-3 space-y-1 rounded-lg border border-white/[0.06] bg-[#06070A] px-3 py-2 font-mono text-[10px] text-[#94A3B8]">
+      <div className="mt-3 space-y-1 rounded-lg border border-white/[0.06] bg-[#05060A] px-3 py-2 font-mono text-[10px] text-[#94A3B8]">
         {logs.map((line, i) => (
           <p
             key={i}

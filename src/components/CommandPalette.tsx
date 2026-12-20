@@ -1,19 +1,25 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Award,
+  Briefcase,
   Check,
   Copy,
+  Cpu,
   Download,
   ExternalLink,
+  Gamepad2,
   GraduationCap,
+  Home,
   Layers,
   Mail,
+  MessageSquare,
   Search,
   Sparkles,
-  Terminal,
+  User,
   X,
 } from "lucide-react";
 import { CERTIFICATIONS, PROFILE } from "@/data/portfolio";
@@ -43,6 +49,7 @@ export function CommandPalette({
   onToggleMode,
   onToast,
 }: CommandPaletteProps) {
+  const router = useRouter();
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -55,10 +62,9 @@ export function CommandPalette({
   }, [onClose]);
 
   const actions = useMemo<CommandAction[]>(() => {
-    const jump = (id: string) => {
-      onClose();
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: "smooth" });
+    const go = (route: string) => {
+      handleClose();
+      router.push(route);
     };
 
     const copyText = async (id: string, text: string, label: string) => {
@@ -68,9 +74,9 @@ export function CommandPalette({
         onToast(`${label} copied: ${text}`);
         setTimeout(() => setCopiedId(null), 1600);
       } catch {
-        onToast(`Email: ${text}`);
+        onToast(`${label}: ${text}`);
       }
-      onClose();
+      handleClose();
     };
 
     return [
@@ -86,16 +92,16 @@ export function CommandPalette({
           link.href = PROFILE.contact.cvPath;
           link.download = "Abdul_Rafay_CV.pdf";
           link.click();
-          onClose();
+          handleClose();
         },
       },
       {
         id: "toggle-mode",
         group: "View Mode",
         label: professorMode
-          ? "Switch to Showcase Mode (3D & Animations)"
-          : "Switch to Professor Mode (High-Contrast CV)",
-        subtitle: "Toggle between Awwwards 3D experience and academic view",
+          ? "Switch to Showcase Mode (3D Starfield & Arcade)"
+          : "Switch to Professor Mode (Distraction-Free CV)",
+        subtitle: "Disable cursor, 3D starfield & transitions for fast review",
         keywords: "professor mode showcase 3d academic view",
         icon: professorMode ? (
           <Sparkles className="h-4 w-4 text-indigo-300" />
@@ -104,12 +110,84 @@ export function CommandPalette({
         ),
         run: () => {
           onToggleMode();
-          onClose();
+          handleClose();
         },
       },
       {
+        id: "nav-home",
+        group: "Pages",
+        label: "Go to Home",
+        subtitle: "Hero, live stats, portrait & dual-row marquee",
+        keywords: "home start hero",
+        icon: <Home className="h-4 w-4 text-indigo-300" />,
+        run: () => go("/"),
+      },
+      {
+        id: "nav-about",
+        group: "Pages",
+        label: "Go to 01 / About",
+        subtitle: "Portrait, mono profile table, milestones & CS shell",
+        keywords: "about bio milestones qarshi",
+        icon: <User className="h-4 w-4 text-cyan-300" />,
+        run: () => go("/about"),
+      },
+      {
+        id: "nav-projects",
+        group: "Pages",
+        label: "Go to 02 / Projects & SurgeTicket Lab",
+        subtitle: "24-seat concurrency simulator & engineering builds",
+        keywords: "projects surgeticket crudbase java cpp",
+        icon: <Layers className="h-4 w-4 text-indigo-300" />,
+        run: () => go("/projects"),
+      },
+      {
+        id: "nav-skills",
+        group: "Pages",
+        label: "Go to 03 / Skills",
+        subtitle: "Categorized proficiency bars across Full-Stack & Core CS",
+        keywords: "skills stack react nextjs postgres cpp java",
+        icon: <Cpu className="h-4 w-4 text-cyan-300" />,
+        run: () => go("/skills"),
+      },
+      {
+        id: "nav-experience",
+        group: "Pages",
+        label: "Go to 04 / Experience",
+        subtitle: "Shopify Store Manager (+40% growth) & SurgeTicket Architect",
+        keywords: "experience shopify seo surgeticket",
+        icon: <Briefcase className="h-4 w-4 text-emerald-300" />,
+        run: () => go("/experience"),
+      },
+      {
+        id: "nav-education",
+        group: "Pages",
+        label: "Go to 05 / Education & Certifications",
+        subtitle: "Qarshi University BSCS, Punjab College ICS & Google Certs",
+        keywords: "education degree coursework google coursera",
+        icon: <GraduationCap className="h-4 w-4 text-indigo-300" />,
+        run: () => go("/education"),
+      },
+      {
+        id: "nav-arcade",
+        group: "Pages",
+        label: "Go to 06 / CS Arcade (Play Mini-Games)",
+        subtitle: "SurgeLock Defense & Cyber-Hangman: CS Edition",
+        keywords: "arcade game play hangman surgeticket miniproject",
+        icon: <Gamepad2 className="h-4 w-4 text-cyan-300" />,
+        run: () => go("/arcade"),
+      },
+      {
+        id: "nav-contact",
+        group: "Pages",
+        label: "Go to 07 / Contact",
+        subtitle: "Direct email, university email, WhatsApp & message form",
+        keywords: "contact email whatsapp form",
+        icon: <Mail className="h-4 w-4 text-emerald-300" />,
+        run: () => go("/contact"),
+      },
+      {
         id: "copy-personal-email",
-        group: "Contact",
+        group: "Quick Copy",
         label: "Copy Personal Email",
         subtitle: PROFILE.contact.email,
         keywords: "email gmail contact copy",
@@ -124,8 +202,8 @@ export function CommandPalette({
       },
       {
         id: "copy-uni-email",
-        group: "Contact",
-        label: "Copy University Email (Qarshi University)",
+        group: "Quick Copy",
+        label: "Copy University Email",
         subtitle: PROFILE.contact.universityEmail,
         keywords: "university qarshi email edu contact",
         icon: <Mail className="h-4 w-4 text-cyan-300" />,
@@ -137,31 +215,16 @@ export function CommandPalette({
           ),
       },
       {
-        id: "jump-projects",
-        group: "Navigate",
-        label: "Jump to SurgeTicket Lab & Projects",
-        subtitle: "Bento grid + live atomic lock simulator",
-        keywords: "projects surgeticket crudbase java cpp",
-        icon: <Layers className="h-4 w-4 text-indigo-300" />,
-        run: () => jump("projects"),
-      },
-      {
-        id: "jump-about",
-        group: "Navigate",
-        label: "Jump to Research Focus & CS Terminal",
-        subtitle: "Bio, research pillars & interactive terminal",
-        keywords: "about bio research terminal whoami",
-        icon: <Terminal className="h-4 w-4 text-cyan-300" />,
-        run: () => jump("about"),
-      },
-      {
-        id: "jump-timeline",
-        group: "Navigate",
-        label: "Jump to Education & Experience Timeline",
-        subtitle: "Qarshi University BSCS, ICS, Shopify ops",
-        keywords: "education experience timeline qarshi",
-        icon: <GraduationCap className="h-4 w-4 text-emerald-300" />,
-        run: () => jump("timeline"),
+        id: "open-whatsapp",
+        group: "External Profiles",
+        label: "Chat on WhatsApp",
+        subtitle: PROFILE.contact.phone,
+        keywords: "whatsapp phone message",
+        icon: <MessageSquare className="h-4 w-4 text-emerald-300" />,
+        run: () => {
+          window.open(PROFILE.contact.whatsapp, "_blank", "noopener,noreferrer");
+          handleClose();
+        },
       },
       {
         id: "open-github",
@@ -172,7 +235,7 @@ export function CommandPalette({
         icon: <ExternalLink className="h-4 w-4 text-[#94A3B8]" />,
         run: () => {
           window.open(PROFILE.contact.github, "_blank", "noopener,noreferrer");
-          onClose();
+          handleClose();
         },
       },
       {
@@ -184,7 +247,7 @@ export function CommandPalette({
         icon: <ExternalLink className="h-4 w-4 text-[#94A3B8]" />,
         run: () => {
           window.open(PROFILE.contact.linkedin, "_blank", "noopener,noreferrer");
-          onClose();
+          handleClose();
         },
       },
       ...CERTIFICATIONS.map((cert) => ({
@@ -196,11 +259,11 @@ export function CommandPalette({
         icon: <Award className="h-4 w-4 text-amber-300" />,
         run: () => {
           window.open(cert.verifyUrl, "_blank", "noopener,noreferrer");
-          onClose();
+          handleClose();
         },
       })),
     ];
-  }, [copiedId, onClose, onToast, onToggleMode, professorMode]);
+  }, [copiedId, handleClose, onToast, onToggleMode, professorMode, router]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -254,7 +317,7 @@ export function CommandPalette({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
           onClick={handleClose}
-          className="fixed inset-0 z-[100] flex items-start justify-center bg-black/70 px-4 pt-[12vh] backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-start justify-center bg-black/75 px-4 pt-[11vh] backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-label="Command Palette"
@@ -265,9 +328,8 @@ export function CommandPalette({
             exit={{ opacity: 0, scale: 0.96, y: -8 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0B0E14]/95 shadow-[0_24px_80px_rgba(0,0,0,0.75)] backdrop-blur-2xl"
+            className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0B0E16]/95 shadow-[0_24px_80px_rgba(0,0,0,0.8)] backdrop-blur-2xl"
           >
-            {/* Search Input */}
             <div className="flex items-center gap-3 border-b border-white/[0.08] px-4 py-3.5">
               <Search className="h-4 w-4 text-cyan-300" />
               <input
@@ -278,7 +340,7 @@ export function CommandPalette({
                   setQuery(e.target.value);
                   setSelectedIndex(0);
                 }}
-                placeholder="Type a command or search (CV, email, SurgeTicket, certificates)..."
+                placeholder="Jump to page, play CS Arcade, copy email, or verify certs..."
                 className="w-full bg-transparent text-sm text-[#F8FAFC] placeholder-[#64748B] focus:outline-none"
               />
               <button
@@ -291,7 +353,6 @@ export function CommandPalette({
               </button>
             </div>
 
-            {/* Results */}
             <div className="max-h-[58vh] overflow-y-auto p-2">
               {filtered.length === 0 ? (
                 <div className="py-10 text-center text-sm text-[#94A3B8]">
@@ -308,11 +369,11 @@ export function CommandPalette({
                       onClick={item.run}
                       className={`flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition ${
                         active
-                          ? "bg-indigo-500/20 ring-1 ring-indigo-400/40"
+                          ? "bg-indigo-500/20 ring-1 ring-cyan-400/40"
                           : "hover:bg-white/[0.04]"
                       }`}
                     >
-                      <div className="flex items-center gap-3 min-w-0">
+                      <div className="flex min-w-0 items-center gap-3">
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03]">
                           {item.icon}
                         </span>

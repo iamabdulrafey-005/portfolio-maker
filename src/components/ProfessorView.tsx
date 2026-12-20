@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import {
   Award,
   Check,
@@ -10,14 +11,13 @@ import {
   Printer,
   Sparkles,
 } from "lucide-react";
-import { useState } from "react";
 import {
   CERTIFICATIONS,
+  EDUCATIONS,
+  EXPERIENCES,
   PROFILE,
   PROJECTS,
-  RESEARCH_FOCUS,
-  SKILL_CATEGORIES,
-  TIMELINE,
+  SKILL_GROUPS,
 } from "@/data/portfolio";
 
 interface ProfessorViewProps {
@@ -43,14 +43,12 @@ export function ProfessorView({
   };
 
   return (
-    <main className="mx-auto max-w-4xl px-4 pt-28 pb-20 sm:px-6">
-      {/* Mode Banner */}
+    <main className="relative z-10 mx-auto max-w-4xl px-4 pt-28 pb-20 sm:px-6">
       <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-3 print:hidden">
         <div className="flex items-center gap-2.5">
           <GraduationCap className="h-4 w-4 text-emerald-300" />
           <span className="text-xs font-medium text-emerald-100">
-            Professor / Academic CV Mode — High-contrast, distraction-free
-            layout for rapid evaluation.
+            Professor Mode — High-contrast, distraction-free Academic CV view.
           </span>
         </div>
         <div className="flex items-center gap-2">
@@ -73,12 +71,11 @@ export function ProfessorView({
         </div>
       </div>
 
-      {/* Academic CV Header */}
-      <article className="space-y-10 rounded-2xl border border-white/[0.1] bg-[#0B0E14] p-6 sm:p-10">
+      <article className="space-y-9 rounded-2xl border border-white/[0.1] bg-[#0B0E16] p-6 sm:p-10">
         <header className="border-b border-white/[0.1] pb-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <h1 className="font-display text-3xl font-extrabold tracking-tight text-[#F8FAFC] sm:text-4xl">
+              <h1 className="font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
                 {PROFILE.name}
               </h1>
               <p className="mt-1.5 text-sm font-medium text-cyan-300">
@@ -137,64 +134,71 @@ export function ProfessorView({
           </div>
         </header>
 
-        {/* Statement */}
         <section>
           <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-cyan-300">
-            Academic Profile & Objective
+            Academic Profile
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-[#CBD5E1]">
             {PROFILE.bio}
           </p>
         </section>
 
-        {/* Research Interests */}
         <section>
           <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-cyan-300">
-            Research & Engineering Interests
+            Education
           </h2>
-          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {RESEARCH_FOCUS.map((r) => (
+          <div className="mt-3 space-y-3">
+            {EDUCATIONS.map((edu) => (
               <div
-                key={r.id}
-                className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-3.5"
+                key={edu.id}
+                className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4"
               >
-                <p className="text-sm font-semibold text-[#F8FAFC]">{r.title}</p>
-                <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
-                  {r.description}
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="text-sm font-bold text-[#F8FAFC]">
+                    {edu.degree} —{" "}
+                    <span className="font-normal text-[#CBD5E1]">
+                      {edu.institution}, {edu.location}
+                    </span>
+                  </h3>
+                  <span className="font-mono text-xs text-cyan-300">
+                    {edu.period}
+                  </span>
+                </div>
+                <p className="mt-1 font-mono text-[11px] text-emerald-300">
+                  {edu.status}
+                </p>
+                <p className="mt-2 text-xs text-[#94A3B8]">
+                  Coursework: {edu.coursework.join(", ")}
                 </p>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Education & Experience */}
         <section>
           <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-cyan-300">
-            Education & Experience
+            Experience
           </h2>
-          <div className="mt-3 space-y-4">
-            {TIMELINE.map((entry) => (
+          <div className="mt-3 space-y-3">
+            {EXPERIENCES.map((exp) => (
               <div
-                key={entry.id}
+                key={exp.id}
                 className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-sm font-bold text-[#F8FAFC]">
-                    {entry.title} —{" "}
+                    {exp.role} —{" "}
                     <span className="font-normal text-[#CBD5E1]">
-                      {entry.organization} ({entry.location})
+                      {exp.organization}
                     </span>
                   </h3>
                   <span className="font-mono text-xs text-cyan-300">
-                    {entry.period}
+                    {exp.period}
                   </span>
                 </div>
-                <p className="mt-1 font-mono text-[11px] text-emerald-300">
-                  {entry.badge}
-                </p>
                 <ul className="mt-2 space-y-1 text-xs leading-relaxed text-[#94A3B8]">
-                  {entry.details.map((d) => (
-                    <li key={d}>• {d}</li>
+                  {exp.bullets.map((b) => (
+                    <li key={b}>• {b}</li>
                   ))}
                 </ul>
               </div>
@@ -202,12 +206,11 @@ export function ProfessorView({
           </div>
         </section>
 
-        {/* Engineering Projects */}
         <section>
           <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-cyan-300">
-            Selected Engineering & CS Systems Projects
+            Engineering & CS Projects
           </h2>
-          <div className="mt-3 space-y-3.5">
+          <div className="mt-3 space-y-3">
             {PROJECTS.map((proj) => (
               <div
                 key={proj.id}
@@ -219,7 +222,6 @@ export function ProfessorView({
                   </h3>
                   <span className="font-mono text-xs text-cyan-300">
                     {proj.role} • {proj.period}
-                    {proj.status ? ` (${proj.status})` : ""}
                   </span>
                 </div>
                 <p className="mt-1.5 text-xs leading-relaxed text-[#CBD5E1]">
@@ -245,7 +247,6 @@ export function ProfessorView({
           </div>
         </section>
 
-        {/* Verified Google Certifications */}
         <section>
           <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-cyan-300">
             Verified Certifications (Google via Coursera — Oct 2026)
@@ -261,9 +262,6 @@ export function ProfessorView({
                   <span className="text-xs font-semibold text-[#F8FAFC]">
                     {cert.title}
                   </span>
-                  <span className="font-mono text-[11px] text-[#94A3B8]">
-                    ({cert.issuer})
-                  </span>
                 </div>
                 <a
                   href={cert.verifyUrl}
@@ -278,18 +276,19 @@ export function ProfessorView({
           </div>
         </section>
 
-        {/* Technical Skills */}
         <section>
           <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-cyan-300">
-            Technical Skills & Languages
+            Technical Skills
           </h2>
-          <div className="mt-3 space-y-2 text-xs text-[#CBD5E1]">
-            {SKILL_CATEGORIES.map((cat) => (
-              <p key={cat.category}>
+          <div className="mt-3 space-y-2 text-xs">
+            {SKILL_GROUPS.map((grp) => (
+              <p key={grp.id}>
                 <span className="font-semibold text-[#F8FAFC]">
-                  {cat.category}:{" "}
+                  {grp.label}:{" "}
                 </span>
-                <span className="text-[#94A3B8]">{cat.items.join(", ")}</span>
+                <span className="text-[#94A3B8]">
+                  {grp.skills.map((s) => s.name).join(", ")}
+                </span>
               </p>
             ))}
           </div>
