@@ -46,9 +46,11 @@ const FRAGMENT_SHADER = `
     if (d > 0.5) discard;
 
     float radial = smoothstep(0.5, 0.05, d);
-    vec3 indigo = vec3(0.388, 0.400, 0.945); // #6366F1
-    vec3 cyan   = vec3(0.133, 0.827, 0.933); // #22D3EE
-    vec3 color  = mix(indigo, cyan, vMix);
+    vec3 violet = vec3(0.545, 0.361, 0.965); // #8B5CF6
+    vec3 coral  = vec3(0.957, 0.247, 0.369); // #F43F5E
+    vec3 sky    = vec3(0.220, 0.741, 0.973); // #38BDF8
+    vec3 base   = mix(violet, coral, vMix);
+    vec3 color  = mix(base, sky, smoothstep(0.65, 1.0, vAlpha) * 0.45);
 
     gl_FragColor = vec4(color, radial * vAlpha);
   }
@@ -159,20 +161,20 @@ function NeuralParticleField() {
       <mesh ref={wireRef} position={[1.15, 0, -0.35]}>
         <icosahedronGeometry args={[1.42, 1]} />
         <meshBasicMaterial
-          color="#6366F1"
+          color="#8B5CF6"
           wireframe
           transparent
-          opacity={0.22}
+          opacity={0.24}
         />
       </mesh>
 
       <mesh ref={innerRef} position={[1.15, 0, -0.35]}>
         <octahedronGeometry args={[0.82, 0]} />
         <meshBasicMaterial
-          color="#22D3EE"
+          color="#F43F5E"
           wireframe
           transparent
-          opacity={0.18}
+          opacity={0.2}
         />
       </mesh>
     </>

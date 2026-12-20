@@ -13,7 +13,7 @@ export function SkillsMarquee({ professorMode }: { professorMode: boolean }) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-300">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-purple-400">
               05 / Technical Arsenal & Core CS
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
@@ -32,11 +32,11 @@ export function SkillsMarquee({ professorMode }: { professorMode: boolean }) {
           {/* Edge fades */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#06070a] to-transparent sm:w-28"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[var(--theme-bg)] to-transparent sm:w-28"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#06070a] to-transparent sm:w-28"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[var(--theme-bg)] to-transparent sm:w-28"
           />
 
           {/* Row 1 */}
@@ -46,7 +46,7 @@ export function SkillsMarquee({ professorMode }: { professorMode: boolean }) {
                 key={`r1-${idx}`}
                 className="inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[rgba(15,18,25,0.72)] px-4 py-2 font-mono text-xs text-[#E2E8F0] backdrop-blur-md"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
+                <span className="h-1.5 w-1.5 rounded-full bg-purple-400" />
                 {item}
               </span>
             ))}
@@ -59,7 +59,7 @@ export function SkillsMarquee({ professorMode }: { professorMode: boolean }) {
                 key={`r2-${idx}`}
                 className="inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[rgba(15,18,25,0.72)] px-4 py-2 font-mono text-xs text-[#CBD5E1] backdrop-blur-md"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+                <span className="h-1.5 w-1.5 rounded-full bg-pink-400" />
                 {item}
               </span>
             ))}

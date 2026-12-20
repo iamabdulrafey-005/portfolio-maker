@@ -86,7 +86,7 @@ export function HeroSection({
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(50% 42% at 72% 45%, rgba(99, 102, 241, 0.16) 0%, rgba(34, 211, 238, 0.08) 42%, transparent 74%)",
+            "radial-gradient(52% 45% at 72% 42%, rgba(139, 92, 246, 0.20) 0%, rgba(244, 63, 94, 0.12) 45%, transparent 76%)",
         }}
       />
 
@@ -96,7 +96,7 @@ export function HeroSection({
       {/* Subtle Bottom Vignette */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#06070a] to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[var(--theme-bg)] to-transparent"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6">
@@ -151,7 +151,7 @@ export function HeroSection({
             </span>
             <span
               aria-hidden="true"
-              className="mt-1 block overflow-hidden bg-gradient-to-r from-[#F8FAFC] via-indigo-200 to-cyan-300 bg-clip-text text-transparent"
+              className="mt-1 block overflow-hidden bg-gradient-to-r from-[#F8FAFC] via-violet-200 to-rose-300 bg-clip-text text-transparent"
             >
               {lastName.split("").map((char, idx) => (
                 <motion.span
@@ -180,7 +180,8 @@ export function HeroSection({
             initial={prefersReduced || professorMode ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.25 }}
-            className="mt-5 font-mono text-xs uppercase tracking-[0.18em] text-cyan-300/90 sm:text-sm"
+            className="mt-5 font-mono text-xs uppercase tracking-[0.18em] sm:text-sm"
+            style={{ color: "var(--theme-primary)" }}
           >
             {PROFILE.headlineRole}
           </motion.p>
@@ -213,7 +214,11 @@ export function HeroSection({
             <Magnetic disabled={professorMode}>
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 px-5 py-3 text-sm font-semibold text-white shadow-[0_0_32px_rgba(99,102,241,0.35)] transition hover:shadow-[0_0_40px_rgba(34,211,238,0.45)]"
+                className="group inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white shadow-[0_0_34px_rgba(139,92,246,0.38)] transition hover:brightness-110"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(135deg, var(--theme-primary), var(--theme-secondary))",
+                }}
               >
                 <Sparkles className="h-4 w-4" />
                 <span>Explore My Work</span>

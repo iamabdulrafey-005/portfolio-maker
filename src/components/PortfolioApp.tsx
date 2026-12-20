@@ -1,9 +1,20 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "framer-motion";
 import Lenis from "lenis";
 import { CheckCircle2 } from "lucide-react";
+import {
+  SECTION_ORDER,
+  SECTION_THEMES,
+  type SectionId,
+} from "@/data/themes";
 import { AboutResearch } from "./AboutResearch";
 import { BentoProjects } from "./BentoProjects";
 import { Certifications } from "./Certifications";
@@ -21,6 +32,16 @@ export function PortfolioApp() {
   const [professorMode, setProfessorMode] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [activeSection, setActiveSection] = useState<SectionId>("top");
+
+  const { scrollYProgress } = useScroll();
+  const progressScaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
+  const activeTheme = SECTION_THEMES[activeSection];
 
   const showToast = useCallback((message: string) => {
     setToast(message);
@@ -55,6 +76,44 @@ export function PortfolioApp() {
     };
   }, [professorMode, prefersReduced]);
 
+  // Scroll-driven section detection for smooth color-theme morphing
+  useEffect(() => {
+    if (professorMode) return;
+
+    const detectActiveSection = () => {
+      const viewportMid = window.innerHeight * 0.42;
+      let current: SectionId = "top";
+
+      for (const id of SECTION_ORDER) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= viewportMid) {
+          current = id;
+        }
+      }
+
+      // Snap to contact if near bottom of document
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 80
+      ) {
+        current = "contact";
+      }
+
+      setActiveSection((prev) => (prev === current ? prev : current));
+    };
+
+    detectActiveSection();
+    window.addEventListener("scroll", detectActiveSection, { passive: true });
+    window.addEventListener("resize", detectActiveSection, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", detectActiveSection);
+      window.removeEventListener("resize", detectActiveSection);
+    };
+  }, [professorMode]);
+
   // Global Cmd+K / Ctrl+K shortcut
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -80,18 +139,74 @@ export function PortfolioApp() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [showToast]);
 
+  const themeVars = {
+    "--theme-bg": professorMode ? "#06070a" : activeTheme.bg,
+    "--theme-primary": professorMode ? "#6366f1" : activeTheme.primary,
+    "--theme-secondary": professorMode ? "#22d3ee" : activeTheme.secondary,
+    "--theme-glow-1": professorMode
+      ? "rgba(99, 102, 241, 0.14)"
+      : activeTheme.glowOne,
+    "--theme-glow-2": professorMode
+      ? "rgba(34, 211, 238, 0.10)"
+      : activeTheme.glowTwo,
+    "--theme-spotlight": professorMode
+      ? "rgba(99, 102, 241, 0.22)"
+      : activeTheme.spotlight,
+  } as React.CSSProperties;
+
   return (
-    <div className="ambient-obsidian-bg relative min-h-screen overflow-x-hidden">
+    <div
+      style={themeVars}
+      className="theme-canvas relative min-h-screen overflow-x-hidden"
+    >
+      {/* Top Scroll-Linked Section Color Progress Bar */}
+      {!professorMode && (
+        <motion.div
+          aria-hidden="true"
+          style={{
+            scaleX: progressScaleX,
+            transformOrigin: "left",
+            backgroundImage:
+              "linear-gradient(90deg, var(--theme-primary), var(--theme-secondary))",
+          }}
+          className="fixed inset-x-0 top-0 z-[70] h-[2.5px] transition-colors duration-700"
+        />
+      )}
+
+      {/* Morphing Ambient Color Orbs (GPU-composited) */}
+      {!professorMode && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 overflow-hidden"
+        >
+          <div
+            style={{
+              background: `radial-gradient(circle at center, ${activeTheme.glowOne} 0%, transparent 68%)`,
+              transform: activeTheme.orbOnePos,
+            }}
+            className="absolute -left-[18%] -top-[18%] h-[78vh] w-[78vw] rounded-full blur-3xl transition-[background,transform] duration-1000 ease-out"
+          />
+          <div
+            style={{
+              background: `radial-gradient(circle at center, ${activeTheme.glowTwo} 0%, transparent 70%)`,
+              transform: activeTheme.orbTwoPos,
+            }}
+            className="absolute -bottom-[20%] -right-[16%] h-[74vh] w-[74vw] rounded-full blur-3xl transition-[background,transform] duration-1000 ease-out"
+          />
+        </div>
+      )}
+
       {/* Subtle architectural grid overlay */}
       <div
         aria-hidden="true"
-        className="bg-grid-pattern pointer-events-none fixed inset-0 opacity-45"
+        className="bg-grid-pattern pointer-events-none fixed inset-0 opacity-40"
       />
 
       <CustomCursor disabled={professorMode} />
 
       <Navbar
         professorMode={professorMode}
+        activeSection={activeSection}
         onToggleMode={handleToggleMode}
         onOpenCommandPalette={() => setCommandOpen(true)}
       />
@@ -122,6 +237,45 @@ export function PortfolioApp() {
           <SkillsMarquee professorMode={professorMode} />
           <ContactFooter professorMode={professorMode} onToast={showToast} />
         </main>
+      )}
+
+      {/* Floating Bottom-Left Section Palette Pill (Desktop) */}
+      {!professorMode && (
+        <div className="fixed bottom-5 left-5 z-40 hidden items-center gap-2.5 rounded-full border border-white/[0.1] bg-[#0B0C14]/80 px-3 py-1.5 backdrop-blur-xl lg:flex">
+          <span
+            className="h-2.5 w-2.5 rounded-full transition-colors duration-700"
+            style={{
+              backgroundColor: activeTheme.primary,
+              boxShadow: `0 0 12px ${activeTheme.primary}`,
+            }}
+          />
+          <span className="font-mono text-[10px] uppercase tracking-wider text-[#CBD5E1]">
+            {activeTheme.shortLabel}
+          </span>
+          <span className="h-3 w-px bg-white/15" />
+          <div className="flex items-center gap-1.5">
+            {SECTION_ORDER.map((id) => {
+              const t = SECTION_THEMES[id];
+              const isCurrent = id === activeSection;
+              return (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  aria-label={`Jump to ${t.shortLabel}`}
+                  title={`${t.shortLabel} — ${t.vibeName}`}
+                  className="group relative flex h-3 w-3 items-center justify-center"
+                >
+                  <span
+                    className={`rounded-full transition-all duration-300 ${
+                      isCurrent ? "h-2.5 w-2.5 scale-110" : "h-1.5 w-1.5 opacity-45 group-hover:opacity-90"
+                    }`}
+                    style={{ backgroundColor: t.primary }}
+                  />
+                </a>
+              );
+            })}
+          </div>
+        </div>
       )}
 
       {/* Animated Toast Notification */}

@@ -21,7 +21,7 @@ export function Timeline({ professorMode }: { professorMode: boolean }) {
     <section id="timeline" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mb-12">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-300">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-pink-400">
             03 / Academic Trajectory & Industry Experience
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
@@ -43,7 +43,7 @@ export function Timeline({ professorMode }: { professorMode: boolean }) {
               scaleY: professorMode || prefersReduced ? 1 : lineScaleY,
               transformOrigin: "top",
             }}
-            className="absolute bottom-2 left-2.5 top-2 w-[2px] bg-gradient-to-b from-indigo-400 via-cyan-300 to-emerald-400 shadow-[0_0_16px_rgba(34,211,238,0.6)] sm:left-3.5"
+            className="absolute bottom-2 left-2.5 top-2 w-[2px] bg-gradient-to-b from-pink-400 via-amber-300 to-rose-400 shadow-[0_0_16px_rgba(236,72,153,0.55)] sm:left-3.5"
           />
 
           <div className="space-y-6">

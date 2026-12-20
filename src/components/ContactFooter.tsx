@@ -75,7 +75,7 @@ export function ContactFooter({ professorMode, onToast }: ContactFooterProps) {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left: Let's Connect + Instant Copy */}
           <div className="lg:col-span-6">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-300">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-rose-400">
               06 / Contact & Global Academic Links
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
@@ -357,7 +357,11 @@ export function ContactFooter({ professorMode, onToast }: ContactFooterProps) {
                     <Magnetic disabled={professorMode} className="w-full">
                       <button
                         type="submit"
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 px-5 py-3 text-sm font-semibold text-white shadow-[0_0_24px_rgba(99,102,241,0.3)] transition hover:shadow-[0_0_32px_rgba(34,211,238,0.4)]"
+                        style={{
+                          backgroundImage:
+                            "linear-gradient(135deg, var(--theme-primary), var(--theme-secondary))",
+                        }}
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white shadow-[0_0_24px_rgba(244,63,94,0.28)] transition hover:brightness-110"
                       >
                         <Send className="h-4 w-4" />
                         <span>Send Message</span>
@@ -368,18 +372,6 @@ export function ContactFooter({ professorMode, onToast }: ContactFooterProps) {
               </div>
             </SpotlightCard>
           </div>
-        </div>
-
-        {/* Bottom Copyright Strip */}
-        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-white/[0.06] pt-6 text-xs text-[#64748B] sm:flex-row">
-          <p>
-            © 2026 {PROFILE.name}. Built with Next.js App Router, React 19,
-            Tailwind CSS & WebGL.
-          </p>
-          <p className="font-mono text-[11px]">
-            Press <span className="text-cyan-300">Ctrl+K</span> /{" "}
-            <span className="text-cyan-300">⌘K</span> for Command Palette
-          </p>
         </div>
       </div>
     </footer>

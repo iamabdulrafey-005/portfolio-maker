@@ -43,7 +43,7 @@ export function BentoProjects({ professorMode }: { professorMode: boolean }) {
         {/* Section Heading + Shared-Layout Filter Tabs */}
         <div className="mb-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-300">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">
               02 / Engineering & Systems Portfolio
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
@@ -77,7 +77,7 @@ export function BentoProjects({ professorMode }: { professorMode: boolean }) {
                         stiffness: 420,
                         damping: 32,
                       }}
-                      className="absolute inset-0 -z-10 rounded-xl bg-indigo-500/30 ring-1 ring-indigo-400/50"
+                      className="absolute inset-0 -z-10 rounded-xl bg-emerald-500/25 ring-1 ring-emerald-400/50"
                     />
                   )}
                   {category}

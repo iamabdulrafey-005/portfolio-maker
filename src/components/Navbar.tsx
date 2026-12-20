@@ -11,25 +11,28 @@ import {
   X,
 } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
+import { type SectionId } from "@/data/themes";
 import { Magnetic } from "./MagneticButton";
 
 interface NavbarProps {
   professorMode: boolean;
+  activeSection: SectionId;
   onToggleMode: () => void;
   onOpenCommandPalette: () => void;
 }
 
-const NAV_LINKS = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Experience", href: "#timeline" },
-  { label: "Certifications", href: "#certifications" },
-  { label: "Skills", href: "#skills" },
-  { label: "Contact", href: "#contact" },
+const NAV_LINKS: { label: string; href: string; id: SectionId }[] = [
+  { label: "About", href: "#about", id: "about" },
+  { label: "Projects", href: "#projects", id: "projects" },
+  { label: "Experience", href: "#timeline", id: "timeline" },
+  { label: "Certifications", href: "#certifications", id: "certifications" },
+  { label: "Skills", href: "#skills", id: "skills" },
+  { label: "Contact", href: "#contact", id: "contact" },
 ];
 
 export function Navbar({
   professorMode,
+  activeSection,
   onToggleMode,
   onOpenCommandPalette,
 }: NavbarProps) {
@@ -41,12 +44,19 @@ export function Navbar({
         aria-label="Primary Navigation"
         className="mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-2xl border border-white/[0.08] bg-[rgba(15,18,25,0.78)] px-3 py-2.5 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:px-5"
       >
-        {/* Monogram */}
+        {/* Monogram with live section color dot */}
         <a
           href="#top"
-          className="flex items-center gap-2.5 rounded-xl px-1.5 py-1 text-sm font-semibold tracking-tight text-[#F8FAFC] transition hover:text-cyan-300"
+          className="flex items-center gap-2.5 rounded-xl px-1.5 py-1 text-sm font-semibold tracking-tight text-[#F8FAFC] transition hover:opacity-90"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-indigo-400/30 bg-indigo-500/15 font-mono text-xs font-bold text-indigo-300">
+          <span
+            className="relative flex h-8 w-8 items-center justify-center rounded-lg border font-mono text-xs font-bold text-white transition-colors duration-700"
+            style={{
+              borderColor: "var(--theme-primary)",
+              background:
+                "linear-gradient(135deg, var(--theme-glow-1), var(--theme-glow-2))",
+            }}
+          >
             AR
           </span>
           <span className="hidden font-display text-sm font-bold tracking-wide sm:inline">
@@ -54,18 +64,36 @@ export function Navbar({
           </span>
         </a>
 
-        {/* Desktop Links */}
+        {/* Desktop Links with live section highlight */}
         <ul className="hidden items-center gap-1 lg:flex">
-          {NAV_LINKS.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="rounded-lg px-3 py-1.5 text-xs font-medium text-[#94A3B8] transition-colors hover:bg-white/[0.05] hover:text-[#F8FAFC]"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isActive = !professorMode && activeSection === link.id;
+            return (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className={`relative rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                    isActive
+                      ? "text-white"
+                      : "text-[#94A3B8] hover:bg-white/[0.05] hover:text-[#F8FAFC]"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="active-nav-pill"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 -z-10 rounded-lg border border-white/15"
+                      style={{
+                        background:
+                          "linear-gradient(135deg, var(--theme-glow-1), var(--theme-glow-2))",
+                      }}
+                    />
+                  )}
+                  {link.label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
         {/* Right Controls */}
@@ -126,9 +154,13 @@ export function Navbar({
             <a
               href={PROFILE.contact.cvPath}
               download="Abdul_Rafay_CV.pdf"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/40 bg-gradient-to-r from-indigo-500/25 to-cyan-500/20 px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] shadow-[0_0_24px_rgba(99,102,241,0.22)] transition hover:border-cyan-300/60 hover:shadow-[0_0_28px_rgba(34,211,238,0.28)]"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] shadow-[0_0_24px_rgba(139,92,246,0.25)] transition hover:brightness-110"
+              style={{
+                backgroundImage:
+                  "linear-gradient(135deg, var(--theme-glow-1), var(--theme-glow-2))",
+              }}
             >
-              <Download className="h-3.5 w-3.5 text-cyan-300" />
+              <Download className="h-3.5 w-3.5 text-white" />
               <span>Download CV</span>
             </a>
           </Magnetic>

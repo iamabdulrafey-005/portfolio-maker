@@ -13,7 +13,7 @@ export function Certifications({ professorMode }: { professorMode: boolean }) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-300">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-sky-400">
               04 / Verified Credentials
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">

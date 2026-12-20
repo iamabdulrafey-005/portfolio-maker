@@ -38,7 +38,7 @@ export function AboutResearch({ professorMode }: { professorMode: boolean }) {
         {/* Section Header */}
         <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-300">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">
               01 / Academic Profile & CS Systems
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">

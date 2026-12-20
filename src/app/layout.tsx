@@ -47,7 +47,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#06070a",
+  themeColor: "#07060d",
   colorScheme: "dark",
 };
 
@@ -61,7 +61,7 @@ export default function RootLayout({
       lang="en"
       className={`${syne.variable} ${inter.variable} ${jetbrainsMono.variable} dark`}
     >
-      <body className="min-h-screen bg-[#06070a] text-[#F8FAFC] antialiased selection:bg-indigo-500/30">
+      <body className="min-h-screen bg-[#07060d] text-[#F8FAFC] antialiased selection:bg-violet-500/35">
         {children}
       </body>
     </html>
