@@ -1,0 +1,232 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 4440 >>
+stream
+BT
+/F2 18 Tf
+1 0 0 1 50 760 Tm
+(ABDUL RAFAY) Tj
+ET
+BT
+/F1 10 Tf
+1 0 0 1 50 740 Tm
+(5th-Semester BS Computer Science \(BSCS\) Student | Software Engineering & Full-Stack Developer) Tj
+ET
+BT
+/F1 9 Tf
+1 0 0 1 50 726 Tm
+(Lahore, Pakistan | iamabdulrafayy@gmail.com | 24l-0043@qu.edu.pk | +92 318 4504766) Tj
+ET
+BT
+/F1 9 Tf
+1 0 0 1 50 714 Tm
+(GitHub: github.com/iamabdulrafey-005 | LinkedIn: linkedin.com/in/abdul-rafay2005) Tj
+ET
+0.5 w
+50 706 m 562 706 l S
+BT
+/F2 11 Tf
+1 0 0 1 50 692 Tm
+(ACADEMIC PROFILE) Tj
+ET
+BT
+/F1 9.5 Tf
+1 0 0 1 50 678 Tm
+(Results-driven 5th-semester BSCS student at Qarshi University, Lahore, pursuing 2027 international) Tj
+ET
+BT
+/F1 9.5 Tf
+1 0 0 1 50 666 Tm
+(research placements and software engineering internships. Strong foundation across systems) Tj
+ET
+BT
+/F1 9.5 Tf
+1 0 0 1 50 654 Tm
+(programming, OOP, database architecture, and modern full-stack web engineering \(React, Next.js,) Tj
+ET
+BT
+/F1 9.5 Tf
+1 0 0 1 50 642 Tm
+(Node.js, Java, C++\), backed by commercial Shopify e-commerce operations experience.) Tj
+ET
+0.5 w
+50 632 m 562 632 l S
+BT
+/F2 11 Tf
+1 0 0 1 50 618 Tm
+(EDUCATION) Tj
+ET
+BT
+/F2 10 Tf
+1 0 0 1 50 604 Tm
+(Bachelor of Science in Computer Science \(BSCS\) - Qarshi University, Lahore) Tj
+ET
+BT
+/F1 9 Tf
+1 0 0 1 50 592 Tm
+(2024 - June 2028 \(Expected\) | 5th Semester | Medium of Instruction: English) Tj
+ET
+BT
+/F1 9 Tf
+1 0 0 1 50 580 Tm
+(Coursework: Web Technologies, DSA, OOP, DBMS, Operating Systems, Computer Networking) Tj
+ET
+BT
+/F2 9.5 Tf
+1 0 0 1 50 566 Tm
+(Intermediate in Computer Science \(ICS\) - Punjab College, Lahore \(2022 - 2024\)) Tj
+ET
+0.5 w
+50 558 m 562 558 l S
+BT
+/F2 11 Tf
+1 0 0 1 50 544 Tm
+(EXPERIENCE) Tj
+ET
+BT
+/F2 10 Tf
+1 0 0 1 50 530 Tm
+(Shopify Store Manager & E-Commerce Specialist \(2023 - Present\)) Tj
+ET
+BT
+/F1 9 Tf
+1 0 0 1 50 518 Tm
+(- Managed end-to-end Shopify storefront ops, theme customization, catalog & inventory workflows.) Tj
+ET
+BT
+/F1 9 Tf
+1 0 0 1 50 506 Tm
+(- Boosted social media engagement by 40% via targeted On-Page SEO and digital campaigns.) Tj
+ET
+0.5 w
+50 498 m 562 498 l S
+BT
+/F2 11 Tf
+1 0 0 1 50 484 Tm
+(SELECTED ENGINEERING PROJECTS) Tj
+ET
+BT
+/F2 9.5 Tf
+1 0 0 1 50 470 Tm
+(SurgeTicket - High-Concurrency Event Ticketing Platform \(Lead DB & Concurrency Architect, 2026\)) Tj
+ET
+BT
+/F1 8.8 Tf
+1 0 0 1 58 459 Tm
+(Atomic seat-hold locks \(Redis\) & ACID checkout workflows \(PostgreSQL, Next.js, Node.js, Vercel\).) Tj
+ET
+BT
+/F2 9.5 Tf
+1 0 0 1 50 446 Tm
+(Digital Marketing & Online Service Ordering Platform \(Full-Stack Developer, 2026\)) Tj
+ET
+BT
+/F1 8.8 Tf
+1 0 0 1 58 435 Tm
+(Interactive service configurator & automated client intake deployed on Vercel \(React, Next.js, ES6+\).) Tj
+ET
+BT
+/F2 9.5 Tf
+1 0 0 1 50 422 Tm
+(CRUDbase Application \(Full-Stack Developer\) - github.com/iamabdulrafey-005/crudbase-application) Tj
+ET
+BT
+/F1 8.8 Tf
+1 0 0 1 58 411 Tm
+(Open-source full-stack CRUD application with structured REST API & database architecture.) Tj
+ET
+BT
+/F2 9.5 Tf
+1 0 0 1 50 398 Tm
+(Database & Operating Systems Academic Implementations \(2025\) - PostgreSQL, SQL, C++, C) Tj
+ET
+BT
+/F1 8.8 Tf
+1 0 0 1 58 387 Tm
+(Normalized schemas, complex SQL queries, OS scheduling, synchronization & memory allocation sims.) Tj
+ET
+BT
+/F2 9.5 Tf
+1 0 0 1 50 374 Tm
+(Interactive Hangman Game & Java OOP Suite \(2025\) & C++ File Record System \(2024\)) Tj
+ET
+BT
+/F1 8.8 Tf
+1 0 0 1 58 363 Tm
+(Java Swing GUI with OOP & file tracking; C++ sequential/binary fstream persistent CRUD system.) Tj
+ET
+0.5 w
+50 356 m 562 356 l S
+BT
+/F2 11 Tf
+1 0 0 1 50 342 Tm
+(VERIFIED CERTIFICATIONS \(GOOGLE VIA COURSERA - OCT 2026\)) Tj
+ET
+BT
+/F1 9 Tf
+1 0 0 1 50 328 Tm
+(- Foundations of Cybersecurity \(coursera.org/verify/ZIE8KEN3BPHX\)) Tj
+ET
+BT
+/F1 9 Tf
+1 0 0 1 50 317 Tm
+(- Introduction to AI \(coursera.org/verify/EWZ2GR2QZ76Y\)) Tj
+ET
+BT
+/F1 9 Tf
+1 0 0 1 50 306 Tm
+(- Maximize Productivity With AI Tools \(coursera.org/verify/PEYPWXTHDX0W\)) Tj
+ET
+0.5 w
+50 298 m 562 298 l S
+BT
+/F2 11 Tf
+1 0 0 1 50 284 Tm
+(TECHNICAL SKILLS & LANGUAGES) Tj
+ET
+BT
+/F1 8.8 Tf
+1 0 0 1 50 270 Tm
+(Web: React, Next.js, JavaScript \(ES6+\), HTML5, CSS3 | Backend: Node.js, Express, PostgreSQL, Redis, MongoDB) Tj
+ET
+BT
+/F1 8.8 Tf
+1 0 0 1 50 259 Tm
+(Core CS: C++, C, Java \(OOP, Swing\), DSA, OS Concepts | Tools: Git, GitHub, Vercel, Trello, VS Code, Shopify) Tj
+ET
+BT
+/F1 8.8 Tf
+1 0 0 1 50 248 Tm
+(AI Workflows: Antigravity, Claude, Gemini | Languages: English \(Fluent\), Urdu \(Native\)) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4888
+%%EOF
