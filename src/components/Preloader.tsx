@@ -22,8 +22,9 @@ export function Preloader() {
     }
 
     const startTime = performance.now();
-    const duration = 750;
+    const duration = 680;
     let rafId = 0;
+    let hideTimer = 0;
 
     rafId = window.requestAnimationFrame(function tick(now) {
       setVisible(true);
@@ -34,11 +35,14 @@ export function Preloader() {
       if (elapsed < duration) {
         rafId = window.requestAnimationFrame(tick);
       } else {
-        window.setTimeout(() => setVisible(false), 120);
+        hideTimer = window.setTimeout(() => setVisible(false), 90);
       }
     });
 
-    return () => window.cancelAnimationFrame(rafId);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      if (hideTimer) window.clearTimeout(hideTimer);
+    };
   }, [prefersReduced]);
 
   return (
@@ -47,13 +51,13 @@ export function Preloader() {
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, y: -12 }}
-          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           aria-hidden="true"
           style={{
             backgroundColor: "var(--page-bg)",
             color: "var(--text-main)",
           }}
-          className="fixed inset-0 z-[150] flex flex-col items-center justify-center px-6"
+          className="pointer-events-none fixed inset-0 z-[150] flex flex-col items-center justify-center px-6"
         >
           <div className="w-full max-w-xs space-y-4 text-center">
             <p

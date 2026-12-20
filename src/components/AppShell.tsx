@@ -147,7 +147,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div
         data-surface={surfaceMode}
         style={cssVars}
-        className="canvas-shell relative min-h-screen overflow-x-hidden"
+        className="canvas-shell relative min-h-screen overflow-x-clip"
       >
         <Preloader />
 
@@ -199,18 +199,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             onToast={showToast}
           />
         ) : (
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={pathname}
-              initial={prefersReduced ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={prefersReduced ? undefined : { opacity: 0, y: -8 }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-10 min-h-screen"
-            >
-              {children}
-            </motion.div>
-          </AnimatePresence>
+          <div className="relative z-10 min-h-screen">{children}</div>
         )}
 
         {/* Bottom-Left Active Route Palette Indicator */}
